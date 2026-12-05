@@ -1,0 +1,241 @@
+periodo,modelo,etapa,test,statistic,p_value
+Teste 1,GAS-N,sem_dummies,JB: normalidade de z,14600.2,0
+Teste 1,GAS-N,sem_dummies,AD: normalidade de z,35.8291,0
+Teste 1,GAS-N,sem_dummies,AD: PIT uniforme (MC iid),39.0355,0.0005
+Teste 1,GAS-N,sem_dummies,"LB z, lag=7",139.231,7.36689e-27
+Teste 1,GAS-N,sem_dummies,"LB z, lag=14",167.785,1.91742e-28
+Teste 1,GAS-N,sem_dummies,"LB z, lag=28",215.413,8.01303e-31
+Teste 1,GAS-N,sem_dummies,"LB z², lag=7",437.837,1.8159e-90
+Teste 1,GAS-N,sem_dummies,"LB z², lag=14",453.358,6.94005e-88
+Teste 1,GAS-N,sem_dummies,"LB z², lag=28",455.647,8.65605e-79
+Teste 1,GAS-N,sem_dummies,"LB PIT, lag=7",176.704,9.67191e-35
+Teste 1,GAS-N,sem_dummies,"LB PIT, lag=14",220.908,2.85868e-39
+Teste 1,GAS-N,sem_dummies,"LB PIT, lag=28",335.841,1.73694e-54
+Teste 1,GAS-N,sem_dummies,"LB PIT² centrado, lag=7",280.168,1.03378e-56
+Teste 1,GAS-N,sem_dummies,"LB PIT² centrado, lag=14",343.955,7.6187e-65
+Teste 1,GAS-N,sem_dummies,"LB PIT² centrado, lag=28",402.002,7.62891e-68
+Teste 1,GAS-N,com_dummies,JB: normalidade de z,196.297,2.36931e-43
+Teste 1,GAS-N,com_dummies,AD: normalidade de z,9.43075,7.78699e-23
+Teste 1,GAS-N,com_dummies,AD: PIT uniforme (MC iid),11.0281,0.0005
+Teste 1,GAS-N,com_dummies,"LB z, lag=7",94.2045,1.6902e-17
+Teste 1,GAS-N,com_dummies,"LB z, lag=14",158.03,1.76604e-26
+Teste 1,GAS-N,com_dummies,"LB z, lag=28",288.384,4.90772e-45
+Teste 1,GAS-N,com_dummies,"LB z², lag=7",247.594,9.00774e-50
+Teste 1,GAS-N,com_dummies,"LB z², lag=14",305.528,8.30868e-57
+Teste 1,GAS-N,com_dummies,"LB z², lag=28",321.28,1.4228e-51
+Teste 1,GAS-N,com_dummies,"LB PIT, lag=7",113.246,1.94628e-21
+Teste 1,GAS-N,com_dummies,"LB PIT, lag=14",193.301,1.27856e-33
+Teste 1,GAS-N,com_dummies,"LB PIT, lag=28",365.106,2.259e-60
+Teste 1,GAS-N,com_dummies,"LB PIT² centrado, lag=7",156.012,2.21338e-30
+Teste 1,GAS-N,com_dummies,"LB PIT² centrado, lag=14",205.621,3.89722e-36
+Teste 1,GAS-N,com_dummies,"LB PIT² centrado, lag=28",260.875,1.26705e-39
+Teste 1,GAS-N-sigma,sem_dummies,JB: normalidade de z,5305.81,0
+Teste 1,GAS-N-sigma,sem_dummies,AD: normalidade de z,20.0338,0
+Teste 1,GAS-N-sigma,sem_dummies,AD: PIT uniforme (MC iid),24.5245,0.0005
+Teste 1,GAS-N-sigma,sem_dummies,"LB z, lag=7",110.339,7.80847e-21
+Teste 1,GAS-N-sigma,sem_dummies,"LB z, lag=14",159.56,8.69954e-27
+Teste 1,GAS-N-sigma,sem_dummies,"LB z, lag=28",255.451,1.45571e-38
+Teste 1,GAS-N-sigma,sem_dummies,"LB z², lag=7",55.8223,1.02425e-09
+Teste 1,GAS-N-sigma,sem_dummies,"LB z², lag=14",59.5082,1.43063e-07
+Teste 1,GAS-N-sigma,sem_dummies,"LB z², lag=28",63.1882,0.000156983
+Teste 1,GAS-N-sigma,sem_dummies,"LB PIT, lag=7",120.878,5.0273e-23
+Teste 1,GAS-N-sigma,sem_dummies,"LB PIT, lag=14",195.009,5.73317e-34
+Teste 1,GAS-N-sigma,sem_dummies,"LB PIT, lag=28",371.225,1.31363e-61
+Teste 1,GAS-N-sigma,sem_dummies,"LB PIT² centrado, lag=7",47.6841,4.10449e-08
+Teste 1,GAS-N-sigma,sem_dummies,"LB PIT² centrado, lag=14",75.7378,1.73238e-10
+Teste 1,GAS-N-sigma,sem_dummies,"LB PIT² centrado, lag=28",133.428,1.09481e-15
+Teste 1,GAS-N-sigma,com_dummies,JB: normalidade de z,47.4788,4.89908e-11
+Teste 1,GAS-N-sigma,com_dummies,AD: normalidade de z,4.38723,6.86423e-11
+Teste 1,GAS-N-sigma,com_dummies,AD: PIT uniforme (MC iid),6.65546,0.0015
+Teste 1,GAS-N-sigma,com_dummies,"LB z, lag=7",110.362,7.72393e-21
+Teste 1,GAS-N-sigma,com_dummies,"LB z, lag=14",188.575,1.17229e-32
+Teste 1,GAS-N-sigma,com_dummies,"LB z, lag=28",347.817,6.85271e-57
+Teste 1,GAS-N-sigma,com_dummies,"LB z², lag=7",8.1543,0.319185
+Teste 1,GAS-N-sigma,com_dummies,"LB z², lag=14",30.0195,0.00758479
+Teste 1,GAS-N-sigma,com_dummies,"LB z², lag=28",67.1009,4.68115e-05
+Teste 1,GAS-N-sigma,com_dummies,"LB PIT, lag=7",131.547,2.98527e-25
+Teste 1,GAS-N-sigma,com_dummies,"LB PIT, lag=14",224.658,4.84477e-40
+Teste 1,GAS-N-sigma,com_dummies,"LB PIT, lag=28",412.483,5.63792e-70
+Teste 1,GAS-N-sigma,com_dummies,"LB PIT² centrado, lag=7",25.2741,0.000678403
+Teste 1,GAS-N-sigma,com_dummies,"LB PIT² centrado, lag=14",56.2874,5.19598e-07
+Teste 1,GAS-N-sigma,com_dummies,"LB PIT² centrado, lag=28",114.337,2.13842e-12
+Teste 1,GAS-t,sem_dummies,JB: normalidade de z,583.196,2.29402e-127
+Teste 1,GAS-t,sem_dummies,AD: normalidade de z,11.7731,3.04492e-28
+Teste 1,GAS-t,sem_dummies,AD: PIT uniforme (MC iid),11.2793,0.0005
+Teste 1,GAS-t,sem_dummies,"LB z, lag=7",112.241,3.14597e-21
+Teste 1,GAS-t,sem_dummies,"LB z, lag=14",151.33,3.89453e-25
+Teste 1,GAS-t,sem_dummies,"LB z, lag=28",245.842,1.08407e-36
+Teste 1,GAS-t,sem_dummies,"LB z², lag=7",391.259,1.78522e-80
+Teste 1,GAS-t,sem_dummies,"LB z², lag=14",417.147,3.07913e-80
+Teste 1,GAS-t,sem_dummies,"LB z², lag=28",424.529,1.98205e-72
+Teste 1,GAS-t,sem_dummies,"LB PIT, lag=7",106.125,5.83837e-20
+Teste 1,GAS-t,sem_dummies,"LB PIT, lag=14",172.746,1.90775e-29
+Teste 1,GAS-t,sem_dummies,"LB PIT, lag=28",331.983,1.02986e-53
+Teste 1,GAS-t,sem_dummies,"LB PIT² centrado, lag=7",134.945,5.81293e-26
+Teste 1,GAS-t,sem_dummies,"LB PIT² centrado, lag=14",179.271,9.10236e-31
+Teste 1,GAS-t,sem_dummies,"LB PIT² centrado, lag=28",226.149,6.98747e-33
+Teste 1,GAS-t,com_dummies,JB: normalidade de z,66.1215,4.38431e-15
+Teste 1,GAS-t,com_dummies,AD: normalidade de z,5.39194,2.65588e-13
+Teste 1,GAS-t,com_dummies,AD: PIT uniforme (MC iid),6.0951,0.003
+Teste 1,GAS-t,com_dummies,"LB z, lag=7",86.8049,5.59642e-16
+Teste 1,GAS-t,com_dummies,"LB z, lag=14",142.278,2.49866e-23
+Teste 1,GAS-t,com_dummies,"LB z, lag=28",267.639,5.9895e-41
+Teste 1,GAS-t,com_dummies,"LB z², lag=7",132.98,1.49763e-25
+Teste 1,GAS-t,com_dummies,"LB z², lag=14",164.306,9.64598e-28
+Teste 1,GAS-t,com_dummies,"LB z², lag=28",195.646,4.5555e-27
+Teste 1,GAS-t,com_dummies,"LB PIT, lag=7",110.047,8.97874e-21
+Teste 1,GAS-t,com_dummies,"LB PIT, lag=14",184.745,7.04465e-32
+Teste 1,GAS-t,com_dummies,"LB PIT, lag=28",352.373,8.31001e-58
+Teste 1,GAS-t,com_dummies,"LB PIT² centrado, lag=7",105.374,8.35194e-20
+Teste 1,GAS-t,com_dummies,"LB PIT² centrado, lag=14",149.174,1.05151e-24
+Teste 1,GAS-t,com_dummies,"LB PIT² centrado, lag=28",198.398,1.37722e-27
+Teste 1,GAS-t-sigma,sem_dummies,JB: normalidade de z,224.183,2.08595e-49
+Teste 1,GAS-t-sigma,sem_dummies,AD: normalidade de z,6.5044,5.91744e-16
+Teste 1,GAS-t-sigma,sem_dummies,AD: PIT uniforme (MC iid),7.48618,0.0005
+Teste 1,GAS-t-sigma,sem_dummies,"LB z, lag=7",131.156,3.60405e-25
+Teste 1,GAS-t-sigma,sem_dummies,"LB z, lag=14",187.422,2.01203e-32
+Teste 1,GAS-t-sigma,sem_dummies,"LB z, lag=28",306.202,1.43824e-48
+Teste 1,GAS-t-sigma,sem_dummies,"LB z², lag=7",89.2975,1.72455e-16
+Teste 1,GAS-t-sigma,sem_dummies,"LB z², lag=14",102.309,1.70916e-15
+Teste 1,GAS-t-sigma,sem_dummies,"LB z², lag=28",118.941,3.53652e-13
+Teste 1,GAS-t-sigma,sem_dummies,"LB PIT, lag=7",126.422,3.5111e-24
+Teste 1,GAS-t-sigma,sem_dummies,"LB PIT, lag=14",200.47,4.40343e-35
+Teste 1,GAS-t-sigma,sem_dummies,"LB PIT, lag=28",364.664,2.77434e-60
+Teste 1,GAS-t-sigma,sem_dummies,"LB PIT² centrado, lag=7",22.7274,0.00190119
+Teste 1,GAS-t-sigma,sem_dummies,"LB PIT² centrado, lag=14",51.149,3.91517e-06
+Teste 1,GAS-t-sigma,sem_dummies,"LB PIT² centrado, lag=28",109.066,1.63724e-11
+Teste 1,GAS-t-sigma,com_dummies,JB: normalidade de z,57.0509,4.08837e-13
+Teste 1,GAS-t-sigma,com_dummies,AD: normalidade de z,4.69714,1.23235e-11
+Teste 1,GAS-t-sigma,com_dummies,AD: PIT uniforme (MC iid),6.2196,0.0025
+Teste 1,GAS-t-sigma,com_dummies,"LB z, lag=7",103.934,1.65901e-19
+Teste 1,GAS-t-sigma,com_dummies,"LB z, lag=14",174.419,8.74915e-30
+Teste 1,GAS-t-sigma,com_dummies,"LB z, lag=28",318.877,4.29336e-51
+Teste 1,GAS-t-sigma,com_dummies,"LB z², lag=7",12.1639,0.0952972
+Teste 1,GAS-t-sigma,com_dummies,"LB z², lag=14",37.995,0.000520567
+Teste 1,GAS-t-sigma,com_dummies,"LB z², lag=28",64.3271,0.000110861
+Teste 1,GAS-t-sigma,com_dummies,"LB PIT, lag=7",124.687,8.07889e-24
+Teste 1,GAS-t-sigma,com_dummies,"LB PIT, lag=14",209.619,5.91732e-37
+Teste 1,GAS-t-sigma,com_dummies,"LB PIT, lag=28",388.855,3.55408e-65
+Teste 1,GAS-t-sigma,com_dummies,"LB PIT² centrado, lag=7",17.0576,0.0170288
+Teste 1,GAS-t-sigma,com_dummies,"LB PIT² centrado, lag=14",48.8894,9.35793e-06
+Teste 1,GAS-t-sigma,com_dummies,"LB PIT² centrado, lag=28",98.2623,9.6702e-10
+Teste 2,GAS-N,sem_dummies,JB: normalidade de z,15797.2,0
+Teste 2,GAS-N,sem_dummies,AD: normalidade de z,46.0804,0
+Teste 2,GAS-N,sem_dummies,AD: PIT uniforme (MC iid),51.1908,0.0005
+Teste 2,GAS-N,sem_dummies,"LB z, lag=7",154.131,5.50412e-30
+Teste 2,GAS-N,sem_dummies,"LB z, lag=14",190.364,5.07035e-33
+Teste 2,GAS-N,sem_dummies,"LB z, lag=28",245.116,1.5003e-36
+Teste 2,GAS-N,sem_dummies,"LB z², lag=7",606.481,9.79032e-127
+Teste 2,GAS-N,sem_dummies,"LB z², lag=14",638.938,2.71537e-127
+Teste 2,GAS-N,sem_dummies,"LB z², lag=28",640.877,4.30083e-117
+Teste 2,GAS-N,sem_dummies,"LB PIT, lag=7",200.047,1.12163e-39
+Teste 2,GAS-N,sem_dummies,"LB PIT, lag=14",249.691,3.32912e-45
+Teste 2,GAS-N,sem_dummies,"LB PIT, lag=28",370.653,1.71381e-61
+Teste 2,GAS-N,sem_dummies,"LB PIT² centrado, lag=7",342.154,5.88662e-70
+Teste 2,GAS-N,sem_dummies,"LB PIT² centrado, lag=14",444.339,5.59274e-86
+Teste 2,GAS-N,sem_dummies,"LB PIT² centrado, lag=28",534.901,4.25663e-95
+Teste 2,GAS-N,com_dummies,JB: normalidade de z,214.054,3.30231e-47
+Teste 2,GAS-N,com_dummies,AD: normalidade de z,11.9098,1.48737e-28
+Teste 2,GAS-N,com_dummies,AD: PIT uniforme (MC iid),15.0502,0.0005
+Teste 2,GAS-N,com_dummies,"LB z, lag=7",103.223,2.32733e-19
+Teste 2,GAS-N,com_dummies,"LB z, lag=14",177.653,1.93677e-30
+Teste 2,GAS-N,com_dummies,"LB z, lag=28",334.968,2.59979e-54
+Teste 2,GAS-N,com_dummies,"LB z², lag=7",242.456,1.11604e-48
+Teste 2,GAS-N,com_dummies,"LB z², lag=14",282.34,5.63015e-52
+Teste 2,GAS-N,com_dummies,"LB z², lag=28",300.977,1.56965e-47
+Teste 2,GAS-N,com_dummies,"LB PIT, lag=7",115.355,7.09324e-22
+Teste 2,GAS-N,com_dummies,"LB PIT, lag=14",213.85,8.03759e-38
+Teste 2,GAS-N,com_dummies,"LB PIT, lag=28",412.062,6.86815e-70
+Teste 2,GAS-N,com_dummies,"LB PIT² centrado, lag=7",196.745,5.60981e-39
+Teste 2,GAS-N,com_dummies,"LB PIT² centrado, lag=14",269.752,2.32242e-49
+Teste 2,GAS-N,com_dummies,"LB PIT² centrado, lag=28",341.064,1.55734e-55
+Teste 2,GAS-N-sigma,sem_dummies,JB: normalidade de z,6226.88,0
+Teste 2,GAS-N-sigma,sem_dummies,AD: normalidade de z,27.4026,0
+Teste 2,GAS-N-sigma,sem_dummies,AD: PIT uniforme (MC iid),33.6683,0.0005
+Teste 2,GAS-N-sigma,sem_dummies,"LB z, lag=7",130.921,4.03547e-25
+Teste 2,GAS-N-sigma,sem_dummies,"LB z, lag=14",200.531,4.27962e-35
+Teste 2,GAS-N-sigma,sem_dummies,"LB z, lag=28",322.645,7.59514e-52
+Teste 2,GAS-N-sigma,sem_dummies,"LB z², lag=7",69.565,1.80884e-12
+Teste 2,GAS-N-sigma,sem_dummies,"LB z², lag=14",74.0326,3.55909e-10
+Teste 2,GAS-N-sigma,sem_dummies,"LB z², lag=28",78.5849,1.08241e-06
+Teste 2,GAS-N-sigma,sem_dummies,"LB PIT, lag=7",129.996,6.29876e-25
+Teste 2,GAS-N-sigma,sem_dummies,"LB PIT, lag=14",223.14,9.94374e-40
+Teste 2,GAS-N-sigma,sem_dummies,"LB PIT, lag=28",424.741,1.79399e-72
+Teste 2,GAS-N-sigma,sem_dummies,"LB PIT² centrado, lag=7",73.5159,2.86908e-13
+Teste 2,GAS-N-sigma,sem_dummies,"LB PIT² centrado, lag=14",111.85,2.44685e-17
+Teste 2,GAS-N-sigma,sem_dummies,"LB PIT² centrado, lag=28",177.958,9.35338e-24
+Teste 2,GAS-N-sigma,com_dummies,JB: normalidade de z,56.9969,4.20032e-13
+Teste 2,GAS-N-sigma,com_dummies,AD: normalidade de z,5.79267,2.93409e-14
+Teste 2,GAS-N-sigma,com_dummies,AD: PIT uniforme (MC iid),9.72574,0.0005
+Teste 2,GAS-N-sigma,com_dummies,"LB z, lag=7",111.613,4.24877e-21
+Teste 2,GAS-N-sigma,com_dummies,"LB z, lag=14",199.61,6.59725e-35
+Teste 2,GAS-N-sigma,com_dummies,"LB z, lag=28",383.314,4.71266e-64
+Teste 2,GAS-N-sigma,com_dummies,"LB z², lag=7",21.8754,0.00266915
+Teste 2,GAS-N-sigma,com_dummies,"LB z², lag=14",41.5717,0.000144526
+Teste 2,GAS-N-sigma,com_dummies,"LB z², lag=28",82.0921,3.24404e-07
+Teste 2,GAS-N-sigma,com_dummies,"LB PIT, lag=7",130.993,3.89776e-25
+Teste 2,GAS-N-sigma,com_dummies,"LB PIT, lag=14",241.106,1.97795e-43
+Teste 2,GAS-N-sigma,com_dummies,"LB PIT, lag=28",454.57,1.43881e-78
+Teste 2,GAS-N-sigma,com_dummies,"LB PIT² centrado, lag=7",47.4977,4.46336e-08
+Teste 2,GAS-N-sigma,com_dummies,"LB PIT² centrado, lag=14",82.7992,8.53255e-12
+Teste 2,GAS-N-sigma,com_dummies,"LB PIT² centrado, lag=28",151.898,5.60381e-19
+Teste 2,GAS-t,sem_dummies,JB: normalidade de z,565.236,1.82217e-123
+Teste 2,GAS-t,sem_dummies,AD: normalidade de z,13.4066,0
+Teste 2,GAS-t,sem_dummies,AD: PIT uniforme (MC iid),13.5356,0.0005
+Teste 2,GAS-t,sem_dummies,"LB z, lag=7",117.374,2.69769e-22
+Teste 2,GAS-t,sem_dummies,"LB z, lag=14",166.607,3.31403e-28
+Teste 2,GAS-t,sem_dummies,"LB z, lag=28",277.02,8.57437e-43
+Teste 2,GAS-t,sem_dummies,"LB z², lag=7",455.314,3.20778e-94
+Teste 2,GAS-t,sem_dummies,"LB z², lag=14",497.748,2.78228e-97
+Teste 2,GAS-t,sem_dummies,"LB z², lag=28",511.632,2.70324e-90
+Teste 2,GAS-t,sem_dummies,"LB PIT, lag=7",104.771,1.11336e-19
+Teste 2,GAS-t,sem_dummies,"LB PIT, lag=14",180.068,6.27153e-31
+Teste 2,GAS-t,sem_dummies,"LB PIT, lag=28",348.386,5.26719e-57
+Teste 2,GAS-t,sem_dummies,"LB PIT² centrado, lag=7",208.093,2.21368e-41
+Teste 2,GAS-t,sem_dummies,"LB PIT² centrado, lag=14",287.432,4.90821e-53
+Teste 2,GAS-t,sem_dummies,"LB PIT² centrado, lag=28",361.726,1.0856e-59
+Teste 2,GAS-t,com_dummies,JB: normalidade de z,60.5177,7.22366e-14
+Teste 2,GAS-t,com_dummies,AD: normalidade de z,6.31985,1.62819e-15
+Teste 2,GAS-t,com_dummies,AD: PIT uniforme (MC iid),8.17999,0.001
+Teste 2,GAS-t,com_dummies,"LB z, lag=7",88.0868,3.05559e-16
+Teste 2,GAS-t,com_dummies,"LB z, lag=14",153.93,1.17398e-25
+Teste 2,GAS-t,com_dummies,"LB z, lag=28",314.784,2.81369e-50
+Teste 2,GAS-t,com_dummies,"LB z², lag=7",155.302,3.12138e-30
+Teste 2,GAS-t,com_dummies,"LB z², lag=14",194.191,8.41835e-34
+Teste 2,GAS-t,com_dummies,"LB z², lag=28",239.588,1.7736e-35
+Teste 2,GAS-t,com_dummies,"LB PIT, lag=7",107.157,3.56713e-20
+Teste 2,GAS-t,com_dummies,"LB PIT, lag=14",198.487,1.119e-34
+Teste 2,GAS-t,com_dummies,"LB PIT, lag=28",390.408,1.72106e-65
+Teste 2,GAS-t,com_dummies,"LB PIT² centrado, lag=7",158.996,5.21731e-31
+Teste 2,GAS-t,com_dummies,"LB PIT² centrado, lag=14",229.644,4.56351e-41
+Teste 2,GAS-t,com_dummies,"LB PIT² centrado, lag=28",302.588,7.51684e-48
+Teste 2,GAS-t-sigma,sem_dummies,JB: normalidade de z,250.162,4.76538e-55
+Teste 2,GAS-t-sigma,sem_dummies,AD: normalidade de z,6.14458,4.25306e-15
+Teste 2,GAS-t-sigma,sem_dummies,AD: PIT uniforme (MC iid),9.2012,0.0005
+Teste 2,GAS-t-sigma,sem_dummies,"LB z, lag=7",129.264,8.95699e-25
+Teste 2,GAS-t-sigma,sem_dummies,"LB z, lag=14",200.408,4.53375e-35
+Teste 2,GAS-t-sigma,sem_dummies,"LB z, lag=28",331.32,1.39802e-53
+Teste 2,GAS-t-sigma,sem_dummies,"LB z², lag=7",105.489,7.90519e-20
+Teste 2,GAS-t-sigma,sem_dummies,"LB z², lag=14",118.903,1.03148e-18
+Teste 2,GAS-t-sigma,sem_dummies,"LB z², lag=28",137.092,2.47656e-16
+Teste 2,GAS-t-sigma,sem_dummies,"LB PIT, lag=7",120.403,6.31355e-23
+Teste 2,GAS-t-sigma,sem_dummies,"LB PIT, lag=14",201.228,3.08278e-35
+Teste 2,GAS-t-sigma,sem_dummies,"LB PIT, lag=28",360.378,2.02974e-59
+Teste 2,GAS-t-sigma,sem_dummies,"LB PIT² centrado, lag=7",40.1315,1.1879e-06
+Teste 2,GAS-t-sigma,sem_dummies,"LB PIT² centrado, lag=14",79.7165,3.19368e-11
+Teste 2,GAS-t-sigma,sem_dummies,"LB PIT² centrado, lag=28",149.308,1.64144e-18
+Teste 2,GAS-t-sigma,com_dummies,JB: normalidade de z,53.2964,2.67194e-12
+Teste 2,GAS-t-sigma,com_dummies,AD: normalidade de z,5.27779,4.99227e-13
+Teste 2,GAS-t-sigma,com_dummies,AD: PIT uniforme (MC iid),8.43126,0.001
+Teste 2,GAS-t-sigma,com_dummies,"LB z, lag=7",115.537,6.50211e-22
+Teste 2,GAS-t-sigma,com_dummies,"LB z, lag=14",197.803,1.54334e-34
+Teste 2,GAS-t-sigma,com_dummies,"LB z, lag=28",347.842,6.77353e-57
+Teste 2,GAS-t-sigma,com_dummies,"LB z², lag=7",28.6315,0.000168866
+Teste 2,GAS-t-sigma,com_dummies,"LB z², lag=14",53.168,1.78126e-06
+Teste 2,GAS-t-sigma,com_dummies,"LB z², lag=28",94.1961,4.32628e-09
+Teste 2,GAS-t-sigma,com_dummies,"LB PIT, lag=7",126.205,3.89714e-24
+Teste 2,GAS-t-sigma,com_dummies,"LB PIT, lag=14",225.297,3.5806e-40
+Teste 2,GAS-t-sigma,com_dummies,"LB PIT, lag=28",408.317,3.96923e-69
+Teste 2,GAS-t-sigma,com_dummies,"LB PIT² centrado, lag=7",28.3272,0.000191808
+Teste 2,GAS-t-sigma,com_dummies,"LB PIT² centrado, lag=14",66.5271,8.15582e-09
+Teste 2,GAS-t-sigma,com_dummies,"LB PIT² centrado, lag=28",128.268,8.73129e-15

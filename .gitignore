@@ -26,3 +26,8 @@ dados/raw
 Thumbs.db
 desktop.ini
 ~$*
+
+# Cache dos ajustes do GAS e logs de execução
+resultados/gas/cache/
+*.pkl
+resultados/*.log

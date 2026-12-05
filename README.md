@@ -72,6 +72,8 @@ Downloaded and generated Parquet files are not versioned (see [`.gitignore`](.gi
 
 **Important comparability caveat.** The ONS definition/composition of reported load changed over time. In particular, the source describes changes in **March 2021** and the inclusion of estimated distributed micro-/minigeneration beginning **29 April 2023**. These revisions must be considered in diagnostics, interpretation, and forecasts. The ONS may also revise published observations retrospectively. See the [source documentation](https://dados.ons.org.br/dataset/carga-energia).
 
+📈 **Results:** [docs/relatorio_analises.md](docs/relatorio_analises.md) follows the course's final-project outline (model, SMC validation, data, estimation, diagnostics, out-of-sample tests, benchmark comparison, conclusions).
+
 📋 **Data audit:** [docs/auditoria_base_ons.md](docs/auditoria_base_ons.md) documents the source, license (CC-BY), data dictionary, coverage, the SIN = SE + S + NE + N check, extreme values, and the estimated size of the 2021 and 2023 definition breaks (about +4% to +6% in level each).
 
 ## Methodology
@@ -154,12 +156,12 @@ We plan to examine multiple forecast horizons, produce predictive means and medi
 | Workstream | Status | Tracking |
 |---|---|---|
 | Data consolidation | Done: download pipeline, SIN series and [audit report](docs/auditoria_base_ons.md) | [#1](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/1) |
-| Seasonality and exploratory analysis | Planned | [#2](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/2) |
-| GAS formulation and estimation | Planned | [#3](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/3) |
-| Diagnostics and outliers | Planned | [#4](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/4) |
-| Two out-of-sample tests | Planned | [#5](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/5) |
-| Benchmarks and comparison | Preliminary SARIMA benchmark implemented | [#6](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/6) |
-| Report, slides, reproducibility | Planned | [#7](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/7) |
+| Seasonality and exploratory analysis | Done: [EDA](docs/relatorio_analises.md#3-dados) (ACF/PACF, periodogram, profiles, calendar, Fourier) | [#2](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/2) |
+| GAS formulation and estimation | Done: seasonal GAS with long-run level, AR(1) transient and dynamic scale; MLE with analytic gradient | [#3](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/3) |
+| Diagnostics and outliers | Done: infrastructure (Carlos) applied to GAS; outlier dummies for \|r\| > 3 | [#4](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/4) |
+| Two out-of-sample tests | Done: same protocol for GAS and all benchmarks (h = 1, 7, 14; 1000 SMC paths) | [#5](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/5) |
+| Benchmarks and comparison | Done: GAS-t-sigma best in CRPS in 5/6 test-horizon cells, ~30% below SARIMA; Diebold–Mariano p < 0.001 | [#6](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/6) |
+| Report, slides, reproducibility | [Results report](docs/relatorio_analises.md) ready; LaTeX paper and Beamer pending | [#7](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/7) |
 
 ➡️ **[View all open Issues](https://github.com/CarlSouza02/trabalho-SDM-2026/issues)**
 
@@ -172,12 +174,15 @@ We plan to examine multiple forecast horizons, produce predictive means and medi
 ├── baixar_carga_ons.py   # downloads ONS data and builds the daily series
 ├── auditoria_carga.py    # data audit (coverage, SIN check, extremes, definition breaks)
 ├── sarima_carga.py       # SARIMA benchmark per subsystem and SIN
+├── analises/             # GAS model, EDA, SMC validation, forecasts, comparison (see analises/README.md)
+├── contribuicoes/carlos/ # diagnostics (#4), benchmark forecasts (#5), paper results (#7)
 ├── requirements.txt      # pinned Python dependencies
 ├── docs/
-│   └── auditoria_base_ons.md   # data audit and documentation report (issue #1)
+│   ├── auditoria_base_ons.md   # data audit and documentation report (issue #1)
+│   └── relatorio_analises.md   # results report (issues #2, #3, #6)
 ├── dados/                # data (Parquet files are generated, not versioned)
 │   └── ONS_CARGA_ENERGIA_2016_2026.xlsx
-└── resultados/           # outputs (benchmark; audit tables and figures in auditoria/)
+└── resultados/           # outputs: auditoria/, eda/, smc_ar1/, gas/, previsao/, comparacao/, benchmark/
 ```
 
 ### Setup
@@ -195,6 +200,7 @@ python baixar_carga_ons.py              # download only what is missing (+ curre
 python baixar_carga_ons.py --forcar     # re-download everything
 python auditoria_carga.py               # data audit -> resultados/auditoria/
 python sarima_carga.py                  # all series, 365-day test
+cd analises && python smc_ar1.py && python eda.py && python estimar_gas.py && python previsao_gas.py && python comparar_modelos.py
 python sarima_carga.py --submercados SIN --inicio 2016-01-01 --horizonte 365
 ```
 

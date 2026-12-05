@@ -1,0 +1,4 @@
+M,max_abs_erro_media_em_ep,max_abs_erro_var_pct,max_erro_quantil,min_ks_pvalor
+1000,2.3521,4.5015,0.1825,0.0724
+10000,1.9540,2.3378,0.0702,0.0101
+100000,2.2676,0.8617,0.0210,0.0463
