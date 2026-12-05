@@ -23,6 +23,7 @@ Escala dinâmica opcional (f_t = log sigma_t):
 
 Inicialização explícita: mu_1 e f_1 = fbar são parâmetros estimados.
 Previsões k passos à frente por simulação (SMC), como no exercício do AR(1).
+Os laços do filtro e do gradiente ficam em gas_nucleo.py, compilados com numba quando disponível.
 """
 
 from dataclasses import dataclass, field, replace
@@ -34,6 +35,7 @@ import pandas as pd
 from scipy import optimize, signal, special, stats
 
 from comum import calendario, degraus, fourier_anual
+from gas_nucleo import NUMBA, ORDEM_D, filtro_nucleo, gradiente_nucleo
 
 
 # --------------------------------------------------------------------------- especificação
@@ -124,55 +126,25 @@ def livre(spec: Spec, p: dict) -> np.ndarray:
 
 # --------------------------------------------------------------------------- filtro
 
+def _constante(spec: Spec, nu: float) -> float:
+    if spec.dist == "t":
+        return float(special.gammaln((nu + 1) / 2) - special.gammaln(nu / 2) - 0.5 * math.log(nu * math.pi))
+    return -0.5 * math.log(2 * math.pi)
+
+
+def _argumentos(spec: Spec, p: dict, l: np.ndarray, xb: np.ndarray):
+    return (np.ascontiguousarray(l, dtype=float), np.ascontiguousarray(xb, dtype=float), float(p["mu1"]), float(p["mubar"]),
+            float(p["beta"]), float(p["alpha"]), float(p["rho"]), float(p["alpha_psi"]), float(p["log_sigma"]),
+            float(p["nu"]), float(p["phi"]), float(p["kappa"]), spec.dist == "t", spec.escala == "dinamica",
+            _constante(spec, p["nu"]))
+
+
 def filtro(spec: Spec, p: dict, l: np.ndarray, xb: np.ndarray, guardar: bool = False):
     """Roda o filtro GAS. Devolve log-verossimilhança (de l) e, se pedido, as séries filtradas.
     O estado retornado é o preditivo para o período seguinte ao último observado."""
-    T = len(l)
-    mu, f, psi = p["mu1"], p["log_sigma"], 0.0
-    beta, alpha, mubar = p["beta"], p["alpha"], p["mubar"]
-    rho, a_psi = p["rho"], p["alpha_psi"]
-    c_mu = (1.0 - beta) * mubar
-    phi, kappa = p["phi"], p["kappa"]
-    c_f = (1.0 - phi) * p["log_sigma"]
-    din = spec.escala == "dinamica"
-    t_dist = spec.dist == "t"
-    nu = p["nu"]
-    if t_dist:
-        const = special.gammaln((nu + 1) / 2) - special.gammaln(nu / 2) - 0.5 * math.log(nu * math.pi)
-        a_mu = 1.0 + 3.0 / nu
-        a_f = (nu + 3.0) / (2.0 * nu)
-        h = (nu + 1.0) / 2.0
-    else:
-        const = -0.5 * math.log(2 * math.pi)
-    ll = 0.0
-    if guardar:
-        M = np.empty(T); S = np.empty(T); MU = np.empty(T); PSI = np.empty(T)
-    log1p, exp = math.log1p, math.exp
-    for t in range(T):
-        sig = exp(f)
-        m = mu + psi + xb[t]
-        e = l[t] - m
-        w = e * e / (sig * sig)
-        if t_dist:
-            ll += const - f - h * log1p(w / nu)
-            s = a_mu * e / (1.0 + w / nu)
-            if din:
-                sf = a_f * ((nu + 1.0) * w / (nu + w) - 1.0)
-        else:
-            ll += const - f - 0.5 * w
-            s = e
-            if din:
-                sf = 0.5 * (w - 1.0)
-        if guardar:
-            M[t] = m; S[t] = sig; MU[t] = mu; PSI[t] = psi
-        mu = c_mu + beta * mu + alpha * s
-        psi = rho * psi + a_psi * s
-        if din:
-            f = c_f + phi * f + kappa * sf
-            if f > 5.0 or f < -15.0:
-                return -1e12, None
-        if not (-1e6 < mu < 1e6):
-            return -1e12, None
+    ll, ok, M, S, MU, PSI, mu, psi, f = filtro_nucleo(*_argumentos(spec, p, l, xb), guardar)
+    if not ok:
+        return -1e12, None
     if not guardar:
         return ll, None
     return ll, {"m": M, "sigma": S, "mu": MU, "psi": PSI, "estado": (mu, psi, f)}
@@ -297,102 +269,23 @@ def _neg_ll(theta, spec, l, X):
 
 
 def _neg_ll_grad(theta, spec, l, X):
-    """-loglik e seu gradiente analítico (modo reverso / adjunto sobre o filtro).
+    """-loglik e seu gradiente analítico (modo reverso / adjunto sobre o filtro, em gas_nucleo.py).
     A derivada em nu é numérica (diferença central), as demais são exatas."""
     p = natural(spec, theta)
-    xb = X @ p["gamma"]
-    T = len(l)
-    beta, alpha, mubar = p["beta"], p["alpha"], p["mubar"]
-    rho, a_psi = p["rho"], p["alpha_psi"]
-    phi, kappa, fbar = p["phi"], p["kappa"], p["log_sigma"]
-    din = spec.escala == "dinamica"
-    tdist = spec.dist == "t"
-    nu = p["nu"]
-    c_mu = (1.0 - beta) * mubar
-    c_f = (1.0 - phi) * fbar
-    exp, log1p = math.exp, math.log1p
-    if tdist:
-        const = special.gammaln((nu + 1) / 2) - special.gammaln(nu / 2) - 0.5 * math.log(nu * math.pi)
-        a = 1.0 + 3.0 / nu
-        af = (nu + 3.0) / (2.0 * nu)
-        h = (nu + 1.0) / 2.0
-    else:
-        const = -0.5 * math.log(2 * math.pi)
-    mu, psi, f = p["mu1"], 0.0, fbar
-    MU = [0.0] * T; PSI = [0.0] * T; F = [0.0] * T; E = [0.0] * T; W = [0.0] * T; S = [0.0] * T; SF = [0.0] * T
-    ll = 0.0
-    for t in range(T):
-        sig2 = exp(2.0 * f)
-        e = l[t] - mu - psi - xb[t]
-        w = e * e / sig2
-        if tdist:
-            ll += const - f - h * log1p(w / nu)
-            s = a * e * nu / (nu + w)
-            sf = af * ((nu + 1.0) * w / (nu + w) - 1.0) if din else 0.0
-        else:
-            ll += const - f - 0.5 * w
-            s = e
-            sf = 0.5 * (w - 1.0) if din else 0.0
-        MU[t] = mu; PSI[t] = psi; F[t] = f; E[t] = e; W[t] = w; S[t] = s; SF[t] = sf
-        mu = c_mu + beta * mu + alpha * s
-        psi = rho * psi + a_psi * s
-        if din:
-            f = c_f + phi * f + kappa * sf
-            if f > 5.0 or f < -15.0:
-                return 1e12, np.zeros_like(theta)
-        if not (-1e6 < mu < 1e6):
-            return 1e12, np.zeros_like(theta)
-    # passo reverso
-    g_xb = np.empty(T)
-    lm = lp = lf = 0.0
-    d = dict(mu1=0.0, mubar=0.0, beta=0.0, alpha=0.0, rho=0.0, alpha_psi=0.0, log_sigma=0.0, phi=0.0, kappa=0.0)
-    for t in range(T - 1, -1, -1):
-        e, w, s, sf, ft = E[t], W[t], S[t], SF[t], F[t]
-        sig2 = exp(2.0 * ft)
-        d["alpha"] += lm * s
-        d["alpha_psi"] += lp * s
-        d["rho"] += lp * PSI[t]
-        d["beta"] += lm * (MU[t] - mubar)
-        d["mubar"] += lm * (1.0 - beta)
-        Ls = lm * alpha + lp * a_psi
-        Lsf = lf * kappa if din else 0.0
-        dw_de = 2.0 * e / sig2
-        dw_df = -2.0 * w
-        if tdist:
-            dll_dw = -h / (nu + w)
-            ds_dw = -a * e * nu / (nu + w) ** 2
-            ds_de = a * nu / (nu + w)
-            dsf_dw = af * (nu + 1.0) * nu / (nu + w) ** 2
-            dL_de = dll_dw * dw_de + Ls * (ds_de + ds_dw * dw_de) + Lsf * dsf_dw * dw_de
-            dL_df = -1.0 + dll_dw * dw_df + Ls * ds_dw * dw_df + Lsf * dsf_dw * dw_df
-        else:
-            dL_de = -e / sig2 + Ls + Lsf * 0.5 * dw_de
-            dL_df = -1.0 + w + Lsf * 0.5 * dw_df
-        g_xb[t] = -dL_de
-        if din:
-            d["kappa"] += lf * sf
-            d["phi"] += lf * (ft - fbar)
-            d["log_sigma"] += lf * (1.0 - phi)
-            lf = lf * phi + dL_df
-        else:
-            d["log_sigma"] += dL_df
-        lm = lm * beta - dL_de
-        lp = lp * rho - dL_de
-    d["mu1"] = lm
-    if din:
-        d["log_sigma"] += lf
-    # gradiente no espaço livre
+    ll, ok, dv, g_xb = gradiente_nucleo(*_argumentos(spec, p, l, X @ p["gamma"]))
+    if not ok:
+        return 1e12, np.zeros_like(theta)
+    d = dict(zip(ORDEM_D, dv))
+    # gradiente no espaço livre (regra da cadeia das transformações)
     nomes = nomes_parametros(spec, [])
     g = []
     for nome, th in zip(nomes, theta):
-        if nome == "beta":
-            g.append(d["beta"] * beta * (1 - beta))
-        elif nome == "phi":
-            g.append(d["phi"] * phi * (1 - phi))
+        if nome in ("beta", "phi"):
+            g.append(d[nome] * p[nome] * (1 - p[nome]))
         elif nome in ("alpha", "alpha_psi", "kappa"):
             g.append(d[nome] * p[nome])
         elif nome == "rho":
-            g.append(d["rho"] * (1 - rho * rho))
+            g.append(d["rho"] * (1 - p["rho"] ** 2))
         elif nome == "nu":
             hstep = 1e-5
             tp, tm = theta.copy(), theta.copy()
@@ -406,7 +299,7 @@ def _neg_ll_grad(theta, spec, l, X):
 
 
 def ajustar(y: pd.Series, spec: Spec, outliers=(), inicial: dict | None = None, n_inicios: int = 4,
-            seed: int = 2026, maxiter: int = 3000, erros_padrao: bool = False) -> Ajuste:
+            seed: int = 2026, maxiter: int = 20000, erros_padrao: bool = False) -> Ajuste:
     """Máxima verossimilhança com L-BFGS-B (gradiente numérico) e múltiplos inícios."""
     datas = y.index
     fim = datas[-1]

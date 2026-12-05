@@ -128,10 +128,10 @@ Figuras e tabelas em [`resultados/eda/`](../resultados/eda/) ([`analises/eda.py`
 
 ### 4.0 Estimação
 
-- **Método:** máxima verossimilhança exata. O gradiente é analítico, calculado por diferenciação reversa (adjunta) do filtro e conferido contra diferenças finitas, com erro relativo de até 1e-6. A otimização usa L-BFGS-B ([`analises/gas.py`](../analises/gas.py)).
+- **Método:** máxima verossimilhança exata. O gradiente é analítico, calculado por diferenciação reversa (adjunta) do filtro e conferido contra diferenças finitas, com erro relativo de até 1e-6. A otimização usa L-BFGS-B ([`analises/gas.py`](../analises/gas.py)). Os laços do filtro e do gradiente são compilados com numba ([`analises/gas_nucleo.py`](../analises/gas_nucleo.py)): o mesmo código, que também roda em Python puro, fica de 40 a 140 vezes mais rápido, com resultados idênticos.
 - **Valores iniciais:** vêm do GAS-N, cujo MLE é obtido exatamente por mínimos quadrados concentrados, porque com score normal o filtro é linear nos coeficientes.
 - **Robustez:** são usados 3 inícios diferentes, depois 2 ao reestimar com dummies. Os inícios chegam à mesma log-verossimilhança, exceto um início de cada variante, que fica alguns pontos abaixo; o melhor é o retido.
-- **Critério de parada:** variação relativa da função menor que 1e-12, ou gradiente projetado menor que 1e-5. Todos os ajustes finais pararam por um desses critérios, exceto o GAS-t-sigma do treino 2, que atingiu o limite de 3.000 iterações já com gradiente pequeno.
+- **Critério de parada:** variação relativa da função menor que 1e-12, ou gradiente projetado menor que 1e-5. Todos os 16 ajustes (4 variantes × 2 treinos × com e sem dummies) convergiram por um desses critérios, com limite de 20.000 iterações.
 - **Erros-padrão:** pela inversa da Hessiana, calculada por diferenças do gradiente analítico. A Hessiana é positiva definida em todos os ajustes.
 
 Comparação no treino 1, com dummies de outlier ([`comparacao_modelos.csv`](../resultados/gas/comparacao_modelos.csv)):
@@ -152,14 +152,14 @@ Estimativas do GAS-t-sigma ([`resultados/gas/parametros/`](../resultados/gas/par
 | α (nível) | 0,260 (0,037) | 0,221 (0,030) | 22% a 26% de cada surpresa (escalada pelo score) passa ao nível de longo prazo |
 | ρ | 0,748 (0,021) | 0,761 (0,017) | transitório com meia-vida de cerca de 2,5 dias |
 | α_ψ | 0,903 (0,040) | 0,942 (0,034) | o transitório reage quase totalmente à surpresa |
-| ν | 21,3 (3,7) | 21,2 (3,3) | caudas moderadas depois das dummies (sem elas, ν ≈ 10) |
+| ν | 21,3 (3,6) | 21,1 (3,3) | caudas moderadas depois das dummies (sem elas, ν ≈ 10) |
 | σ̄ = exp(f̄) | 1,39% | 1,42% | escala típica do erro em log |
-| φ | 0,588 (0,089) | 0,467 (0,076) | a volatilidade volta à média em poucos dias |
+| φ | 0,587 (0,090) | 0,469 (0,076) | a volatilidade volta à média em poucos dias |
 | κ | 0,195 (0,021) | 0,218 (0,018) | a volatilidade reage a surpresas |
 | sábado / domingo | −6,4% / −15,0% | −6,4% / −14,8% | |
 | feriado útil / Natal-Ano Novo | −10,1% / −12,8% | −9,8% / −16,8% | |
 | Carnaval / ponte | −7,4% / −3,5% | −6,9% / −3,5% | |
-| degrau mar/2021 | −1,5% (2,4) | −0,3% (2,7) | não significativo: o nível dinâmico absorve o degrau em poucos dias |
+| degrau mar/2021 | −1,5% (2,4) | −0,3% (2,5) | não significativo: o nível dinâmico absorve o degrau em poucos dias |
 | degrau 29/04/2023 | — | +3,3% (1,1) | significativo; só é identificável no treino 2 |
 
 ### 4.i Diagnósticos no treino (PIT e resíduos quantílicos)
@@ -208,11 +208,11 @@ Feitos com o módulo de diagnósticos da issue #4 ([`contribuicoes/carlos/issue0
 | Teste 1 | 1 | 1.038 | 1.435 | 1,36% | 0,44 | 757 | 87,1% | +2 |
 | Teste 1 | 7 | 2.286 | 2.971 | 2,99% | 0,98 | 1.643 | 85,5% | −323 |
 | Teste 1 | 14 | 2.368 | 3.077 | 3,10% | 1,01 | 1.704 | 88,0% | −500 |
-| Teste 2 | 1 | 1.084 | 1.468 | 1,35% | 0,43 | 777 | 87,8% | 0 |
-| Teste 2 | 7 | 1.976 | 2.524 | 2,46% | 0,79 | 1.411 | 90,7% | −159 |
-| Teste 2 | 14 | 2.014 | 2.562 | 2,51% | 0,80 | 1.446 | 92,4% | −240 |
+| Teste 2 | 1 | 1.085 | 1.468 | 1,35% | 0,43 | 777 | 88,0% | 0 |
+| Teste 2 | 7 | 1.976 | 2.524 | 2,46% | 0,79 | 1.411 | 90,8% | −159 |
+| Teste 2 | 14 | 2.015 | 2.562 | 2,51% | 0,80 | 1.446 | 92,4% | −239 |
 
-A mediana preditiva tem praticamente o mesmo MAE que a média (diferença de até 11 MWmed).
+A mediana preditiva tem praticamente o mesmo MAE que a média (diferença de até 8 MWmed).
 
 ![Previsões fora da amostra](../resultados/previsao/GAS-t-sigma/previsoes_oos.png)
 
@@ -283,7 +283,7 @@ cd analises
 python smc_ar1.py && python eda.py && python estimar_gas.py && python previsao_gas.py && python comparar_modelos.py
 ```
 
-A estimação leva cerca de 20 minutos (4 variantes × 2 treinos × com e sem dummies). Todos os sorteios usam a semente 2026.
+Com numba, a estimação leva cerca de 3 a 4 minutos (4 variantes × 2 treinos × com e sem dummies) e as previsões, cerca de 3 minutos. Sem numba, o mesmo código roda em Python puro, mas a estimação passa de 20 minutos. Todos os sorteios usam a semente 2026.
 
 ## Referências
 

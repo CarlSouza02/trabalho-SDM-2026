@@ -1,97 +1,97 @@
 gas,benchmark,test,horizon,perda,perda_media_gas,perda_media_bench,dif_media,DM_HLN,p_valor,conclusao
-GAS-t-sigma,GAS-N,Teste 1,1,CRPS,756.93,776.7,-19.777,-1.1026,0.27057,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 1,1,AE,1038,1041.9,-3.9922,-0.20419,0.83826,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 1,7,CRPS,1643.4,1643.7,-0.34703,-0.034178,0.97274,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 1,7,AE,2285.9,2291.2,-5.3258,-0.3655,0.71484,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 1,14,CRPS,1703.6,1711.8,-8.2075,-0.57499,0.56548,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 1,14,AE,2367.9,2384.7,-16.723,-0.82026,0.41234,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 2,1,CRPS,776.96,808.9,-31.938,-1.2375,0.21632,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 2,1,AE,1084.2,1107.3,-23.068,-0.94125,0.34692,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 2,7,CRPS,1410.9,1419.9,-9.0077,-0.79479,0.42702,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 2,7,AE,1975.7,1984.7,-9.065,-0.53076,0.59576,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 2,14,CRPS,1445.9,1451.8,-5.8999,-0.33497,0.73775,sem diferença (5%)
-GAS-t-sigma,GAS-N,Teste 2,14,AE,2014.3,2019.8,-5.5282,-0.20993,0.83378,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 1,1,CRPS,756.93,803.11,-46.184,-1.8432,0.065702,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 1,1,AE,1038,1064,-25.998,-1.142,0.25381,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 1,7,CRPS,1643.4,1652.1,-8.7038,-0.64773,0.51736,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 1,7,AE,2285.9,2294.1,-8.1787,-0.80076,0.42353,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 1,14,CRPS,1703.6,1719.1,-15.544,-1.5578,0.11971,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 1,14,AE,2367.9,2376.1,-8.1294,-0.84427,0.3988,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 2,1,CRPS,776.96,807.15,-30.196,-1.9444,0.052267,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 2,1,AE,1084.2,1129.3,-45.033,-1.9066,0.056993,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 2,7,CRPS,1410.9,1417.9,-6.9657,-0.99836,0.31847,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 2,7,AE,1975.7,1975.4,0.28337,0.03182,0.97462,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 2,14,CRPS,1445.9,1453.2,-7.285,-0.91118,0.36253,sem diferença (5%)
-GAS-t-sigma,GAS-N-sigma,Teste 2,14,AE,2014.3,2018.2,-3.9001,-0.34342,0.73139,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 1,1,CRPS,756.93,752.99,3.9355,0.69825,0.48525,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 1,1,AE,1038,1024,13.947,1.61,0.10784,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 1,7,CRPS,1643.4,1649.1,-5.7339,-0.46405,0.64275,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 1,7,AE,2285.9,2302.7,-16.764,-0.95096,0.34194,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 1,14,CRPS,1703.6,1714.6,-11.04,-0.57169,0.56771,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 1,14,AE,2367.9,2389.6,-21.631,-0.75962,0.44773,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 2,1,CRPS,776.96,777.44,-0.48051,-0.067326,0.94634,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 2,1,AE,1084.2,1075.9,8.3718,1.0538,0.29235,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 2,7,CRPS,1410.9,1414.7,-3.7763,-0.26823,0.78861,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 2,7,AE,1975.7,1980.3,-4.6451,-0.21007,0.83367,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 2,14,CRPS,1445.9,1446.1,-0.2044,-0.0083312,0.99336,sem diferença (5%)
-GAS-t-sigma,GAS-t,Teste 2,14,AE,2014.3,2021.9,-7.6338,-0.20533,0.83738,sem diferença (5%)
-GAS-t-sigma,NAIVE,Teste 1,1,CRPS,756.93,3187.4,-2430.4,-48.415,4.2693e-230,GAS melhor
-GAS-t-sigma,NAIVE,Teste 1,1,AE,1038,4120,-3082.1,-42.921,7.8481e-202,GAS melhor
-GAS-t-sigma,NAIVE,Teste 1,7,CRPS,1643.4,4310.8,-2667.4,-34.454,9.509e-155,GAS melhor
-GAS-t-sigma,NAIVE,Teste 1,7,AE,2285.9,3474.2,-1188.3,-7.154,2.0683e-12,GAS melhor
-GAS-t-sigma,NAIVE,Teste 1,14,CRPS,1703.6,5899.7,-4196.1,-43.945,1.3149e-205,GAS melhor
-GAS-t-sigma,NAIVE,Teste 1,14,AE,2367.9,4682.5,-2314.5,-7.9146,9.424e-15,GAS melhor
-GAS-t-sigma,NAIVE,Teste 2,1,CRPS,776.96,3204.6,-2427.6,-44.014,3.9823e-200,GAS melhor
-GAS-t-sigma,NAIVE,Teste 2,1,AE,1084.2,4124.3,-3040,-40.321,1.4345e-181,GAS melhor
-GAS-t-sigma,NAIVE,Teste 2,7,CRPS,1410.9,4353.6,-2942.7,-52.148,2.4837e-237,GAS melhor
-GAS-t-sigma,NAIVE,Teste 2,7,AE,1975.7,3307.8,-1332.2,-8.8666,6.8598e-18,GAS melhor
-GAS-t-sigma,NAIVE,Teste 2,14,CRPS,1445.9,5967.1,-4521.1,-73.311,0,GAS melhor
-GAS-t-sigma,NAIVE,Teste 2,14,AE,2014.3,4459,-2444.7,-9.0408,1.7156e-18,GAS melhor
-GAS-t-sigma,AR1,Teste 1,1,CRPS,756.93,3706.1,-2949.2,-32.775,1.4127e-145,GAS melhor
-GAS-t-sigma,AR1,Teste 1,1,AE,1038,5287.1,-4249.1,-39.69,1.8631e-184,GAS melhor
-GAS-t-sigma,AR1,Teste 1,7,CRPS,1643.4,8472.9,-6829.6,-18.585,2.4748e-63,GAS melhor
-GAS-t-sigma,AR1,Teste 1,7,AE,2285.9,11241,-8954.7,-21.761,3.5865e-81,GAS melhor
-GAS-t-sigma,AR1,Teste 1,14,CRPS,1703.6,9180.7,-7477.1,-14.943,3.7236e-44,GAS melhor
-GAS-t-sigma,AR1,Teste 1,14,AE,2367.9,12030,-9662.1,-17.601,6.6249e-58,GAS melhor
-GAS-t-sigma,AR1,Teste 2,1,CRPS,776.96,3274.6,-2497.6,-36.503,1.2606e-161,GAS melhor
-GAS-t-sigma,AR1,Teste 2,1,AE,1084.2,4784,-3699.8,-37.838,1.1061e-168,GAS melhor
-GAS-t-sigma,AR1,Teste 2,7,CRPS,1410.9,7311.9,-5901,-19.684,2.4732e-68,GAS melhor
-GAS-t-sigma,AR1,Teste 2,7,AE,1975.7,10476,-8500.3,-22.977,1.761e-86,GAS melhor
-GAS-t-sigma,AR1,Teste 2,14,CRPS,1445.9,9014.4,-7568.5,-15.815,5.3468e-48,GAS melhor
-GAS-t-sigma,AR1,Teste 2,14,AE,2014.3,12510,-10496,-19.1,4.6971e-65,GAS melhor
-GAS-t-sigma,ARX1,Teste 1,1,CRPS,756.93,1591,-834.08,-15.854,7.2546e-49,GAS melhor
-GAS-t-sigma,ARX1,Teste 1,1,AE,1038,2173.3,-1135.3,-17.143,1.2938e-55,GAS melhor
-GAS-t-sigma,ARX1,Teste 1,7,CRPS,1643.4,6934.3,-5291,-17.374,8.8492e-57,GAS melhor
-GAS-t-sigma,ARX1,Teste 1,7,AE,2285.9,8389.4,-6103.5,-18.777,2.1694e-64,GAS melhor
-GAS-t-sigma,ARX1,Teste 1,14,CRPS,1703.6,9287.4,-7583.8,-15.8,1.7907e-48,GAS melhor
-GAS-t-sigma,ARX1,Teste 1,14,AE,2367.9,10861,-8493.5,-17.053,5.4376e-55,GAS melhor
-GAS-t-sigma,ARX1,Teste 2,1,CRPS,776.96,1086,-309.05,-6.3579,3.7776e-10,GAS melhor
-GAS-t-sigma,ARX1,Teste 2,1,AE,1084.2,1472.6,-388.36,-6.3205,4.7489e-10,GAS melhor
-GAS-t-sigma,ARX1,Teste 2,7,CRPS,1410.9,3643.9,-2233,-10.803,3.5358e-25,GAS melhor
-GAS-t-sigma,ARX1,Teste 2,7,AE,1975.7,5086.9,-3111.2,-12.335,1.2501e-31,GAS melhor
-GAS-t-sigma,ARX1,Teste 2,14,CRPS,1445.9,5774.1,-4328.2,-13.873,1.3958e-38,GAS melhor
-GAS-t-sigma,ARX1,Teste 2,14,AE,2014.3,7908.6,-5894.3,-16.499,1.8933e-51,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 1,1,CRPS,756.93,2292.5,-1535.6,-12.374,4.5968e-32,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 1,1,AE,1038,3085.5,-2047.5,-12.492,1.3643e-32,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 1,7,CRPS,1643.4,2303.8,-660.42,-6.812,2.0255e-11,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 1,7,AE,2285.9,3092.9,-806.99,-6.2695,6.2216e-10,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 1,14,CRPS,1703.6,2508.6,-804.95,-6.774,2.6118e-11,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 1,14,AE,2367.9,3321.3,-953.35,-5.2713,1.7942e-07,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 2,1,CRPS,776.96,2100.2,-1323.3,-12.627,5.9892e-33,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 2,1,AE,1084.2,2887.3,-1803.1,-12.456,3.4322e-32,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 2,7,CRPS,1410.9,2099.5,-688.63,-7.5574,1.3645e-13,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 2,7,AE,1975.7,2885.9,-910.21,-7.4979,2.0766e-13,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 2,14,CRPS,1445.9,2255.2,-809.29,-8.4373,2.0564e-16,GAS melhor
-GAS-t-sigma,RW_SEMANAL,Teste 2,14,AE,2014.3,3036.3,-1022,-6.8933,1.2781e-11,GAS melhor
-GAS-t-sigma,SARIMA,Teste 1,1,CRPS,756.93,1091.3,-334.4,-7.8775,1.2125e-14,GAS melhor
-GAS-t-sigma,SARIMA,Teste 1,1,AE,1038,1376.6,-338.6,-5.8755,6.4081e-09,GAS melhor
-GAS-t-sigma,SARIMA,Teste 1,7,CRPS,1643.4,2202.2,-558.81,-6.4726,1.776e-10,GAS melhor
-GAS-t-sigma,SARIMA,Teste 1,7,AE,2285.9,3006.6,-720.73,-5.4238,7.9611e-08,GAS melhor
-GAS-t-sigma,SARIMA,Teste 1,14,CRPS,1703.6,2540.9,-837.29,-6.0291,2.6382e-09,GAS melhor
-GAS-t-sigma,SARIMA,Teste 1,14,AE,2367.9,3497.7,-1129.8,-4.9347,9.9888e-07,GAS melhor
-GAS-t-sigma,SARIMA,Teste 2,1,CRPS,776.96,1082.6,-305.65,-6.4089,2.7594e-10,GAS melhor
-GAS-t-sigma,SARIMA,Teste 2,1,AE,1084.2,1377.2,-292.91,-4.7781,2.1747e-06,GAS melhor
-GAS-t-sigma,SARIMA,Teste 2,7,CRPS,1410.9,1873.6,-462.72,-6.9423,9.1771e-12,GAS melhor
-GAS-t-sigma,SARIMA,Teste 2,7,AE,1975.7,2579.6,-603.98,-6.1066,1.7299e-09,GAS melhor
-GAS-t-sigma,SARIMA,Teste 2,14,CRPS,1445.9,2118.3,-672.33,-6.8444,1.7601e-11,GAS melhor
-GAS-t-sigma,SARIMA,Teste 2,14,AE,2014.3,2940.9,-926.58,-5.9951,3.3506e-09,GAS melhor
+GAS-t-sigma,GAS-N,Teste 1,1,CRPS,757.01,776.7,-19.691,-1.0982,0.27247,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 1,1,AE,1038,1041.9,-3.9264,-0.20096,0.84079,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 1,7,CRPS,1643.3,1643.7,-0.37984,-0.037348,0.97022,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 1,7,AE,2285.9,2291.2,-5.3392,-0.36556,0.7148,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 1,14,CRPS,1703.5,1711.8,-8.2944,-0.57995,0.56213,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 1,14,AE,2367.9,2384.7,-16.787,-0.82237,0.41114,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 2,1,CRPS,776.8,808.9,-32.101,-1.2426,0.21444,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 2,1,AE,1084.6,1107.3,-22.712,-0.92431,0.35566,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 2,7,CRPS,1410.9,1419.9,-8.9537,-0.78901,0.43039,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 2,7,AE,1975.8,1984.7,-8.967,-0.52641,0.59878,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 2,14,CRPS,1445.5,1451.8,-6.3012,-0.35545,0.72236,sem diferença (5%)
+GAS-t-sigma,GAS-N,Teste 2,14,AE,2014.5,2019.8,-5.2875,-0.20103,0.84073,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 1,1,CRPS,757.01,803.18,-46.166,-1.8398,0.066204,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 1,1,AE,1038,1064.1,-26.101,-1.1433,0.25331,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 1,7,CRPS,1643.3,1652.1,-8.7879,-0.65352,0.51363,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 1,7,AE,2285.9,2294.1,-8.2397,-0.8058,0.42062,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 1,14,CRPS,1703.5,1719.2,-15.673,-1.5682,0.11727,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 1,14,AE,2367.9,2376.1,-8.208,-0.85137,0.39485,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 2,1,CRPS,776.8,807.15,-30.358,-1.9528,0.051255,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 2,1,AE,1084.6,1129.3,-44.677,-1.8866,0.059648,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 2,7,CRPS,1410.9,1417.9,-6.9117,-0.98968,0.32269,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 2,7,AE,1975.8,1975.4,0.38132,0.042981,0.96573,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 2,14,CRPS,1445.5,1453.2,-7.6863,-0.95391,0.34048,sem diferença (5%)
+GAS-t-sigma,GAS-N-sigma,Teste 2,14,AE,2014.5,2018.2,-3.6594,-0.32428,0.74583,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 1,1,CRPS,757.01,752.94,4.0764,0.72212,0.47045,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 1,1,AE,1038,1024.1,13.954,1.6098,0.10787,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 1,7,CRPS,1643.3,1649.3,-6.006,-0.48639,0.62684,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 1,7,AE,2285.9,2302.8,-16.861,-0.95481,0.33999,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 1,14,CRPS,1703.5,1714.7,-11.22,-0.58093,0.56147,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 1,14,AE,2367.9,2389.7,-21.847,-0.76738,0.44311,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 2,1,CRPS,776.8,777.38,-0.58712,-0.081868,0.93478,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 2,1,AE,1084.6,1075.8,8.8391,1.1104,0.26722,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 2,7,CRPS,1410.9,1414.8,-3.8429,-0.2723,0.78547,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 2,7,AE,1975.8,1980.6,-4.8584,-0.22011,0.82585,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 2,14,CRPS,1445.5,1446.1,-0.53346,-0.02162,0.98276,sem diferença (5%)
+GAS-t-sigma,GAS-t,Teste 2,14,AE,2014.5,2021.8,-7.2402,-0.195,0.84545,sem diferença (5%)
+GAS-t-sigma,NAIVE,Teste 1,1,CRPS,757.01,3187.4,-2430.3,-48.412,4.4239e-230,GAS melhor
+GAS-t-sigma,NAIVE,Teste 1,1,AE,1038,4120,-3082,-42.928,7.212e-202,GAS melhor
+GAS-t-sigma,NAIVE,Teste 1,7,CRPS,1643.3,4310.8,-2667.5,-34.457,9.1467e-155,GAS melhor
+GAS-t-sigma,NAIVE,Teste 1,7,AE,2285.9,3474.2,-1188.3,-7.1551,2.0536e-12,GAS melhor
+GAS-t-sigma,NAIVE,Teste 1,14,CRPS,1703.5,5899.7,-4196.2,-43.953,1.1986e-205,GAS melhor
+GAS-t-sigma,NAIVE,Teste 1,14,AE,2367.9,4682.5,-2314.6,-7.9154,9.367e-15,GAS melhor
+GAS-t-sigma,NAIVE,Teste 2,1,CRPS,776.8,3204.6,-2427.8,-44,4.672e-200,GAS melhor
+GAS-t-sigma,NAIVE,Teste 2,1,AE,1084.6,4124.3,-3039.7,-40.288,2.1203e-181,GAS melhor
+GAS-t-sigma,NAIVE,Teste 2,7,CRPS,1410.9,4353.6,-2942.6,-52.213,1.2706e-237,GAS melhor
+GAS-t-sigma,NAIVE,Teste 2,7,AE,1975.8,3307.8,-1332.1,-8.8656,6.9112e-18,GAS melhor
+GAS-t-sigma,NAIVE,Teste 2,14,CRPS,1445.5,5967.1,-4521.5,-73.262,0,GAS melhor
+GAS-t-sigma,NAIVE,Teste 2,14,AE,2014.5,4459,-2444.4,-9.0387,1.7458e-18,GAS melhor
+GAS-t-sigma,AR1,Teste 1,1,CRPS,757.01,3706.1,-2949.1,-32.775,1.4158e-145,GAS melhor
+GAS-t-sigma,AR1,Teste 1,1,AE,1038,5287.1,-4249,-39.691,1.846e-184,GAS melhor
+GAS-t-sigma,AR1,Teste 1,7,CRPS,1643.3,8472.9,-6829.6,-18.584,2.4979e-63,GAS melhor
+GAS-t-sigma,AR1,Teste 1,7,AE,2285.9,11241,-8954.7,-21.761,3.5932e-81,GAS melhor
+GAS-t-sigma,AR1,Teste 1,14,CRPS,1703.5,9180.7,-7477.2,-14.944,3.7176e-44,GAS melhor
+GAS-t-sigma,AR1,Teste 1,14,AE,2367.9,12030,-9662.1,-17.601,6.6e-58,GAS melhor
+GAS-t-sigma,AR1,Teste 2,1,CRPS,776.8,3274.6,-2497.8,-36.5,1.3113e-161,GAS melhor
+GAS-t-sigma,AR1,Teste 2,1,AE,1084.6,4784,-3699.4,-37.812,1.5112e-168,GAS melhor
+GAS-t-sigma,AR1,Teste 2,7,CRPS,1410.9,7311.9,-5901,-19.682,2.5333e-68,GAS melhor
+GAS-t-sigma,AR1,Teste 2,7,AE,1975.8,10476,-8500.2,-22.978,1.7436e-86,GAS melhor
+GAS-t-sigma,AR1,Teste 2,14,CRPS,1445.5,9014.4,-7568.9,-15.812,5.5226e-48,GAS melhor
+GAS-t-sigma,AR1,Teste 2,14,AE,2014.5,12510,-10496,-19.097,4.8424e-65,GAS melhor
+GAS-t-sigma,ARX1,Teste 1,1,CRPS,757.01,1591,-833.99,-15.854,7.2993e-49,GAS melhor
+GAS-t-sigma,ARX1,Teste 1,1,AE,1038,2173.3,-1135.3,-17.142,1.3078e-55,GAS melhor
+GAS-t-sigma,ARX1,Teste 1,7,CRPS,1643.3,6934.3,-5291,-17.374,8.9247e-57,GAS melhor
+GAS-t-sigma,ARX1,Teste 1,7,AE,2285.9,8389.4,-6103.5,-18.777,2.1781e-64,GAS melhor
+GAS-t-sigma,ARX1,Teste 1,14,CRPS,1703.5,9287.4,-7583.9,-15.8,1.7881e-48,GAS melhor
+GAS-t-sigma,ARX1,Teste 1,14,AE,2367.9,10861,-8493.6,-17.053,5.4348e-55,GAS melhor
+GAS-t-sigma,ARX1,Teste 2,1,CRPS,776.8,1086,-309.22,-6.3596,3.7383e-10,GAS melhor
+GAS-t-sigma,ARX1,Teste 2,1,AE,1084.6,1472.6,-388,-6.3118,5.0093e-10,GAS melhor
+GAS-t-sigma,ARX1,Teste 2,7,CRPS,1410.9,3643.9,-2232.9,-10.804,3.5139e-25,GAS melhor
+GAS-t-sigma,ARX1,Teste 2,7,AE,1975.8,5086.9,-3111.1,-12.337,1.2238e-31,GAS melhor
+GAS-t-sigma,ARX1,Teste 2,14,CRPS,1445.5,5774.1,-4328.6,-13.871,1.4261e-38,GAS melhor
+GAS-t-sigma,ARX1,Teste 2,14,AE,2014.5,7908.6,-5894,-16.498,1.9222e-51,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 1,1,CRPS,757.01,2292.5,-1535.5,-12.374,4.618e-32,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 1,1,AE,1038,3085.5,-2047.5,-12.492,1.3651e-32,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 1,7,CRPS,1643.3,2303.8,-660.45,-6.8133,2.0078e-11,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 1,7,AE,2285.9,3092.9,-807.01,-6.2709,6.1708e-10,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 1,14,CRPS,1703.5,2508.6,-805.04,-6.7761,2.5765e-11,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 1,14,AE,2367.9,3321.3,-953.41,-5.2727,1.781e-07,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 2,1,CRPS,776.8,2100.2,-1323.4,-12.622,6.3196e-33,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 2,1,AE,1084.6,2887.3,-1802.7,-12.447,3.748e-32,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 2,7,CRPS,1410.9,2099.5,-688.58,-7.5581,1.3583e-13,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 2,7,AE,1975.8,2885.9,-910.11,-7.4999,2.0476e-13,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 2,14,CRPS,1445.5,2255.2,-809.69,-8.4335,2.1176e-16,GAS melhor
+GAS-t-sigma,RW_SEMANAL,Teste 2,14,AE,2014.5,3036.3,-1021.7,-6.8874,1.328e-11,GAS melhor
+GAS-t-sigma,SARIMA,Teste 1,1,CRPS,757.01,1091.3,-334.31,-7.8762,1.2234e-14,GAS melhor
+GAS-t-sigma,SARIMA,Teste 1,1,AE,1038,1376.6,-338.54,-5.8748,6.4341e-09,GAS melhor
+GAS-t-sigma,SARIMA,Teste 1,7,CRPS,1643.3,2202.2,-558.84,-6.4728,1.7731e-10,GAS melhor
+GAS-t-sigma,SARIMA,Teste 1,7,AE,2285.9,3006.6,-720.74,-5.424,7.952e-08,GAS melhor
+GAS-t-sigma,SARIMA,Teste 1,14,CRPS,1703.5,2540.9,-837.38,-6.0299,2.6255e-09,GAS melhor
+GAS-t-sigma,SARIMA,Teste 1,14,AE,2367.9,3497.7,-1129.9,-4.9352,9.9637e-07,GAS melhor
+GAS-t-sigma,SARIMA,Teste 2,1,CRPS,776.8,1082.6,-305.81,-6.4153,2.6515e-10,GAS melhor
+GAS-t-sigma,SARIMA,Teste 2,1,AE,1084.6,1377.2,-292.55,-4.7748,2.209e-06,GAS melhor
+GAS-t-sigma,SARIMA,Teste 2,7,CRPS,1410.9,1873.6,-462.67,-6.9457,8.9733e-12,GAS melhor
+GAS-t-sigma,SARIMA,Teste 2,7,AE,1975.8,2579.6,-603.89,-6.1077,1.7183e-09,GAS melhor
+GAS-t-sigma,SARIMA,Teste 2,14,CRPS,1445.5,2118.3,-672.73,-6.8466,1.734e-11,GAS melhor
+GAS-t-sigma,SARIMA,Teste 2,14,AE,2014.5,2940.9,-926.34,-5.9928,3.396e-09,GAS melhor
