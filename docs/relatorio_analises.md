@@ -11,7 +11,7 @@ Código em [`analises/`](../analises/); todas as tabelas e figuras abaixo estão
 **Resumo dos resultados**
 
 - O modelo escolhido pelo BIC no treino é o **GAS-t-sigma**: log da carga com distribuição t de Student, um nível de longo prazo integrado, um componente transitório AR(1) e escala (volatilidade) dinâmica, todos movidos pelo score, mais dia da semana, feriados e Fourier anual com K = 2.
-- **Fora da amostra, o GAS é o melhor modelo nos dois testes e nos três horizontes.** O CRPS cai de 30% a 33% em relação ao SARIMA, o melhor benchmark: 757 contra 1.091 MWmed em h = 1 no Teste 1, e 1.704 contra 2.541 em h = 14. O erro absoluto médio em h = 1 fica em 1,4% da carga. Pelo teste de Diebold–Mariano, a vantagem sobre todos os benchmarks é significativa (p < 0,001). As quatro variantes do GAS não diferem entre si de forma significativa.
+- **Fora da amostra, o GAS é o melhor modelo nos dois testes e nos três horizontes.** O CRPS do GAS-t-sigma fica de 25% a 33% abaixo do SARIMA, o melhor benchmark: 757 contra 1.091 MWmed em h = 1 no Teste 1, e 1.704 contra 2.541 em h = 14. O erro absoluto médio em h = 1 fica em 1,4% da carga. Pelo teste de Diebold–Mariano, a vantagem sobre todos os benchmarks é significativa (p < 0,001). As quatro variantes do GAS não diferem entre si de forma significativa.
 - **O GAS absorve a mudança de definição de 29/04/2023 sem precisar de dummy:** depois dessa data, o viés em h = 1 no Teste 1 é de apenas +0,03%. Os modelos com nível estacionário (AR1, ARX1) erram para baixo, de 12% a 15% em h = 14.
 - **Limitações:** os intervalos de 90% cobrem de 85% a 92% das observações, um pouco abaixo do nominal em h = 1 e h = 7. Os resíduos quantílicos ainda têm autocorrelação pequena e significativa, a maior no lag 7 (0,17), sinal de que o padrão semanal muda ao longo do tempo.
 
@@ -267,7 +267,7 @@ CRPS médio em MWmed (menor é melhor):
 
 ## 5. Conclusões
 
-1. A estrutura de dois componentes (nível integrado e transitório AR(1)), movida pelo score de uma t de Student com escala dinâmica, descreve bem a carga diária do SIN. É o modelo preferido pelo BIC no treino e o melhor fora da amostra em todos os horizontes e testes, com ganho de cerca de 30% em CRPS sobre o SARIMA e significância de Diebold–Mariano.
+1. A estrutura de dois componentes (nível integrado e transitório AR(1)), movida pelo score de uma t de Student com escala dinâmica, descreve bem a carga diária do SIN. É o modelo preferido pelo BIC no treino e o melhor fora da amostra em 5 das 6 combinações de teste e horizonte (na restante, o GAS-t fica 4 MWmed à frente), com CRPS de 25% a 33% abaixo do SARIMA e significância de Diebold–Mariano.
 2. O que mais contribui para o ganho é a dinâmica do nível: um nível integrado com atualização robusta absorve as mudanças de definição de 2021 e 2023 sem dummy. A distribuição t e a escala dinâmica melhoram bastante o ajuste no treino (+450 de log-lik), mas o ganho fora da amostra sobre o GAS-N é pequeno e não significativo.
 3. As densidades preditivas são quase calibradas: PIT com média de 0,52 a 0,53, variância de 0,086 a 0,088 e cobertura de 85% a 92%, contra 90% nominais. Os intervalos são um pouco estreitos em horizontes curtos.
 4. **Próximos passos:**

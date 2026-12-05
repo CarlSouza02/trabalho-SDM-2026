@@ -160,7 +160,7 @@ We plan to examine multiple forecast horizons, produce predictive means and medi
 | GAS formulation and estimation | Done: seasonal GAS with long-run level, AR(1) transient and dynamic scale; MLE with analytic gradient | [#3](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/3) |
 | Diagnostics and outliers | Done: infrastructure (Carlos) applied to GAS; outlier dummies for \|r\| > 3 | [#4](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/4) |
 | Two out-of-sample tests | Done: same protocol for GAS and all benchmarks (h = 1, 7, 14; 1000 SMC paths) | [#5](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/5) |
-| Benchmarks and comparison | Done: GAS-t-sigma best in CRPS in 5/6 test-horizon cells, ~30% below SARIMA; Diebold–Mariano p < 0.001 | [#6](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/6) |
+| Benchmarks and comparison | Done: GAS-t-sigma best in CRPS in 5/6 test-horizon cells, 25–33% below SARIMA; Diebold–Mariano p < 0.001 | [#6](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/6) |
 | Report, slides, reproducibility | [Results report](docs/relatorio_analises.md) ready; LaTeX paper and Beamer pending | [#7](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/7) |
 
 ➡️ **[View all open Issues](https://github.com/CarlSouza02/trabalho-SDM-2026/issues)**

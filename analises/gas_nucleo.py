@@ -10,17 +10,7 @@ import math
 
 import numpy as np
 
-try:
-    from numba import njit
-
-    NUMBA = True
-except ImportError:  # pragma: no cover
-    NUMBA = False
-
-    def njit(*args, **kwargs):
-        if args and callable(args[0]):
-            return args[0]
-        return lambda f: f
+from numba import njit
 
 ORDEM_D = ("mu1", "mubar", "beta", "alpha", "rho", "alpha_psi", "log_sigma", "phi", "kappa")
 

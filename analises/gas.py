@@ -35,7 +35,7 @@ import pandas as pd
 from scipy import optimize, signal, special, stats
 
 from comum import calendario, degraus, fourier_anual
-from gas_nucleo import NUMBA, ORDEM_D, filtro_nucleo, gradiente_nucleo
+from gas_nucleo import ORDEM_D, filtro_nucleo, gradiente_nucleo
 
 
 # --------------------------------------------------------------------------- especificação
