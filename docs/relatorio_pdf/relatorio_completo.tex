@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{siunitx}
+
+\geometry{margin=2.3cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!45!black,
+  pdftitle={Modelos score-driven sazonais para a carga diária do SIN},
+  pdfauthor={Carlos Souza; Gabriel Matz}
+}
+\sisetup{output-decimal-marker={,}}
+\setlist[itemize]{noitemsep,topsep=3pt}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+
+\newcommand{\figroot}{../../resultados}
+\newcommand{\gas}{GAS-t-$\sigma$}
+
+\title{\textbf{Modelos score-driven sazonais para a carga diária do SIN}\\[0.3em]
+\large Relatório técnico completo: dados, equacionamento, estimação, diagnósticos e previsão}
+\author{Carlos Souza \and Gabriel Matz\\
+\small PUC-Rio, Departamento de Engenharia Elétrica (DEE)\\
+\small Score Driven Models 2026, Prof. Cristiano Augusto Coelho Fernandes}
+\date{Dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este relatório documenta as análises do trabalho final sobre a carga diária de energia do
+Sistema Interligado Nacional (SIN), de 2016 a 2026, publicada pelo ONS. Auditamos a base,
+realizamos análise exploratória e sazonal, formulamos e estimamos modelos Generalized
+Autoregressive Score (GAS), avaliamos diagnósticos e produzimos previsões probabilísticas
+para horizontes de 1, 7 e 14 dias. O modelo escolhido pelo BIC é o \gas, com nível integrado,
+componente transitório AR(1), escala dinâmica, distribuição t de Student e componentes de
+calendário/Fourier. Em dois testes fora da amostra, o \gas apresenta o menor CRPS em cinco
+das seis combinações teste-horizonte e o melhor ranking médio entre os modelos comparados,
+com redução de aproximadamente 25\% a 33\% em relação ao SARIMA, o melhor benchmark.
+As diferenças contra os benchmarks são significativas pelo teste de Diebold--Mariano.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introdução e motivação}
+
+A carga diária do SIN é uma entrada importante do planejamento e da programação da
+operação, incluindo despacho, intercâmbios entre subsistemas e reserva. Para essas decisões,
+a distribuição da carga futura é tão relevante quanto a previsão pontual, pois intervalos,
+quantis e cenários permitem representar a incerteza associada às decisões.
+
+A série combina tendência, ciclos semanal e anual, feriados, choques raros e intensos e
+mudanças de definição da própria variável pelo ONS. Modelos score-driven, também chamados
+GAS ou DCS, são apropriados nesse cenário porque parâmetros variantes no tempo são
+atualizados pelo score da densidade preditiva. Com distribuições de cauda pesada, o score
+limita a influência de observações extremas sobre os estados dinâmicos.
+
+\section{Dados e auditoria}
+
+\subsection{Fonte, unidade e divisão da amostra}
+
+A fonte é o Portal de Dados Abertos do ONS, conjunto \emph{Carga de Energia Diária},
+licença CC-BY. A unidade é MWmed. O SIN é construído como soma dos quatro subsistemas:
+SE/CO, Sul, Nordeste e Norte. A base versionada contém 3.961 dias, de 2016-01-01 a
+2026-11-04.
+
+\begin{table}[H]
+\centering
+\caption{Divisão temporal utilizada em todos os modelos.}
+\begin{tabular}{lll}
+\toprule
+Etapa & Período & Número de dias \\
+\midrule
+Treino 1 & 2016--2022 & 2.557 \\
+Teste 1 & 2023--2024 & 731 \\
+Treino 2 & 2016--2024 & 3.288 \\
+Teste 2 & 2025-01-01 a 2026-11-04 & 673 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A auditoria verificou cobertura, duplicações, valores ausentes, soma do SIN e mudanças de
+definição. No período de estudo não há dias ausentes. A soma dos quatro subsistemas
+reproduz o SIN até erro numérico de ponto flutuante.
+
+\subsection{Mudanças de definição}
+
+A documentação da ONS indica mudanças relevantes em março de 2021 e em 29/04/2023.
+Essas alterações produzem degraus de nível que não são comparáveis a crescimento orgânico
+da demanda e precisam ser considerados na interpretação dos resultados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\figroot/auditoria/serie_sin_quebras.png}
+\caption{Série diária do SIN e mudanças de definição documentadas pela ONS.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\figroot/auditoria/participacao_subsistemas.png}
+\caption{Participação dos subsistemas na carga agregada do SIN.}
+\end{figure}
+
+\section{Análise exploratória e sazonalidades}
+
+A série apresenta tendência não linear, forte sazonalidade semanal, ciclo anual e efeitos
+de calendário. Entre 2016 e 2019 o nível é relativamente estável; há queda associada ao
+período inicial da COVID-19, recuperação em 2021 e crescimento forte em 2023--2024.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{\figroot/eda/serie_diaria.png}
+\caption{Carga diária do SIN e partição temporal entre treino, Teste 1 e Teste 2.}
+\end{figure}
+
+\subsection{Autocorrelação e periodograma}
+
+A FAC de $\log y_t$ decai lentamente, com ondulação de período sete. Em
+$\Delta \log y_t$ permanecem picos nos lags 7, 14 e 21. A série
+$\Delta_7 \log y_t$ preserva dependência nos lags curtos e revela ciclo anual na FAC longa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{\figroot/eda/fac_facp.png}
+\caption{FAC e FACP da série e de transformações relevantes.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{\figroot/eda/fac_longa.png}
+\caption{FAC de longo alcance de $\Delta_7 \log y_t$.}
+\end{figure}
+
+O periodograma tem picos em aproximadamente 7, 3,5 e 2,33 dias, além de componentes
+anuais próximas de 360 e 180 dias.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{\figroot/eda/periodograma.png}
+\caption{Periodograma da série log após remoção da tendência de longo prazo.}
+\end{figure}
+
+\subsection{Perfis sazonais e calendário}
+
+De terça a sexta a carga fica cerca de 2\% a 3\% acima da segunda-feira; sábado fica cerca
+de 6,5\% abaixo e domingo cerca de 15\% abaixo. O perfil anual apresenta pico em fev--mar
+e vale em jun--jul.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\linewidth}
+\includegraphics[width=\linewidth]{\figroot/eda/perfil_semanal.png}
+\caption{Perfil semanal.}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.49\linewidth}
+\includegraphics[width=\linewidth]{\figroot/eda/perfil_anual.png}
+\caption{Perfil anual.}
+\end{subfigure}
+\caption{Principais padrões sazonais da carga diária do SIN.}
+\end{figure}
+
+Na regressão auxiliar por MQO, o BIC seleciona $K=8$ harmônicos anuais. Dentro do GAS,
+cujo nível dinâmico absorve parte do ciclo de baixa frequência, o BIC seleciona $K=2$.
+Assim, a especificação final usa dummies semanais, Fourier anual com $K=2$ e dummies de
+calendário.
+
+\section{Modelo GAS sazonal}
+
+\subsection{Equação de observação}
+
+Seja $l_t=\log y_t$, com $y_t$ a carga do SIN em MWmed. O modelo é
+\begin{equation}
+l_t = \mu_t+\psi_t+x_t^\prime\gamma+\sigma_t\varepsilon_t,
+\qquad
+\varepsilon_t\mid\mathcal F_{t-1}\sim t_\nu,
+\end{equation}
+onde $x_t$ contém efeitos de dia da semana, feriados, pontes, festas de fim de ano,
+harmônicos anuais e degraus identificáveis no período de treino.
+
+Definimos
+\begin{equation}
+e_t=l_t-\mu_t-\psi_t-x_t^\prime\gamma,
+\qquad
+w_t=\frac{e_t^2}{\sigma_t^2}.
+\end{equation}
+
+\subsection{Score escalado}
+
+Para a distribuição t de Student, o score de locação escalado pela inversa da informação
+de Fisher é
+\begin{equation}
+s_t=
+\left(1+\frac{3}{\nu}\right)
+\frac{e_t}{1+w_t/\nu}.
+\end{equation}
+Para a escala, com $f_t=\log\sigma_t$,
+\begin{equation}
+s_t^\sigma=
+\frac{\nu+3}{2\nu}
+\left[
+\frac{(\nu+1)w_t}{\nu+w_t}-1
+\right].
+\end{equation}
+No limite gaussiano, $\nu\rightarrow\infty$, obtêm-se $s_t=e_t$ e
+$s_t^\sigma=(w_t-1)/2$.
+
+\subsection{Dinâmica dos componentes}
+
+A especificação principal é
+\begin{align}
+\mu_{t+1} &= \mu_t+\alpha s_t,\\
+\psi_{t+1} &= \rho\psi_t+\alpha_\psi s_t,\\
+f_{t+1} &= (1-\phi)\bar f+\phi f_t+\kappa s_t^\sigma.
+\end{align}
+
+O nível $\mu_t$ é integrado para evitar reversão à média histórica quando a série muda de
+patamar. O componente $\psi_t$ captura choques transitórios e a escala dinâmica reage a
+variações temporárias da incerteza.
+
+\subsection{Variantes}
+
+Foram estimadas quatro variantes: GAS-N, GAS-N-$\sigma$, GAS-t e GAS-t-$\sigma$.
+A inicialização usa $\mu_1$ estimado, $\psi_1=0$ e $f_1=\bar f$. Restrições de positividade
+e estacionariedade são impostas por reparametrização.
+
+\section{Estimação}
+
+A estimação é por máxima verossimilhança. O gradiente é calculado por diferenciação
+reversa do filtro e conferido contra diferenças finitas. A otimização usa L-BFGS-B,
+múltiplos pontos iniciais e critério de parada por variação relativa da função ou gradiente
+projetado. Os erros-padrão são obtidos pela Hessiana e convertidos à escala natural pelo
+método delta.
+
+Os laços críticos são compilados com \texttt{numba}; a estimação completa das quatro variantes,
+nos dois treinos, com e sem dummies de outlier, leva cerca de 3 a 4 minutos. Sem \texttt{numba},
+a mesma rotina ultrapassa 20 minutos.
+
+\subsection{Seleção do modelo}
+
+\begin{table}[H]
+\centering
+\caption{Comparação das variantes no Treino 1, com dummies de outlier.}
+\begin{tabular}{lrrrr}
+\toprule
+Modelo & $k$ & logLik$(y)$ & AIC & BIC \\
+\midrule
+GAS-N & 54 & -21.227,5 & 42.563 & 42.879 \\
+GAS-N-$\sigma$ & 56 & -21.099,8 & 42.312 & 42.639 \\
+GAS-t & 48 & -21.172,5 & 42.441 & 42.722 \\
+\textbf{GAS-t-$\sigma$} & 46 & -21.128,8 & 42.350 & \textbf{42.619} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O modelo escolhido pelo BIC é o GAS-t-$\sigma$.
+
+\subsection{Parâmetros principais}
+
+\begin{table}[H]
+\centering
+\caption{Estimativas do GAS-t-$\sigma$. Erros-padrão entre parênteses quando disponíveis.}
+\begin{tabular}{lcc}
+\toprule
+Parâmetro & Treino 2016--2022 & Treino 2016--2024 \\
+\midrule
+$\alpha$ & 0,260 (0,037) & 0,221 (0,030) \\
+$\rho$ & 0,748 (0,021) & 0,761 (0,017) \\
+$\alpha_\psi$ & 0,903 (0,040) & 0,942 (0,034) \\
+$\nu$ & 21,3 (3,6) & 21,1 (3,3) \\
+$\bar\sigma=\exp(\bar f)$ & 1,39\% & 1,42\% \\
+$\phi$ & 0,587 (0,090) & 0,469 (0,076) \\
+$\kappa$ & 0,195 (0,021) & 0,218 (0,018) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{\figroot/gas/componentes_treino2.png}
+\caption{Componentes filtrados do modelo no treino expandido.}
+\end{figure}
+
+\section{Diagnósticos e tratamento de outliers}
+
+O tratamento de outliers segue cinco etapas: estimação inicial, cálculo dos resíduos
+quantílicos $r_t=\Phi^{-1}(F_t(l_t))$, identificação de datas com $|r_t|>3$,
+criação de dummies e reestimação.
+
+\begin{table}[H]
+\centering
+\caption{Diagnósticos do GAS-t-$\sigma$ no Treino 1.}
+\begin{tabular}{lcc}
+\toprule
+Diagnóstico & Sem dummies & Com dummies \\
+\midrule
+Média do PIT & 0,512 & 0,513 \\
+Variância do PIT & 0,0787 & 0,0804 \\
+AD uniformidade, $p$ & 0,0005 & 0,0025 \\
+$|r_t|>3$ & 20 & 11 \\
+Ljung--Box $r_t$, lag 7 & $p<0,001$ & $p<0,001$ \\
+Ljung--Box $r_t^2$, lag 7 & $p<0,001$ & $p=0,095$ \\
+Jarque--Bera & $p<0,001$ & $p<0,001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{\figroot/gas/diagnosticos/treino1/GAS-t-sigma/com_dummies/diagnosticos.png}
+\caption{Diagnósticos do GAS-t-$\sigma$ no Treino 1, após dummies de outlier.}
+\end{figure}
+
+Os diagnósticos mostram melhora clara na heterocedasticidade residual após as dummies,
+mas ainda há autocorrelação pequena e significativa, especialmente no lag 7. Essa é uma
+limitação científica preservada na interpretação final.
+
+\section{Previsão por simulação sequencial}
+
+\subsection{Validação do SMC no AR(1)}
+
+Antes da previsão GAS, o algoritmo de simulação sequencial foi validado em um AR(1)
+gaussiano com solução analítica conhecida. Com $\phi=0,8$, $\sigma_\varepsilon^2=1$ e
+$M=1000$ trajetórias, médias, variâncias e quantis simulados reproduzem a distribuição
+analítica dentro do erro de Monte Carlo.
+
+\begin{table}[H]
+\centering
+\caption{Exemplo da validação SMC contra solução analítica.}
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & Média analít. & Média SMC & Var. analít. & Var. SMC & Máx. erro quantil \\
+\midrule
+1 & -0,616 & -0,583 & 1,000 & 1,021 & 0,060 \\
+2 & -0,493 & -0,501 & 1,640 & 1,688 & 0,080 \\
+5 & -0,252 & -0,262 & 2,480 & 2,441 & 0,135 \\
+10 & -0,083 & -0,056 & 2,746 & 2,705 & 0,149 \\
+20 & -0,009 & 0,011 & 2,777 & 2,852 & 0,110 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{\figroot/smc_ar1/smc_ar1.png}
+\caption{Validação do SMC no AR(1).}
+\end{figure}
+
+\subsection{Protocolo fora da amostra}
+
+No Teste 1 os parâmetros são estimados em 2016--2022; no Teste 2, reestimados em
+2016--2024. Dentro de cada teste os parâmetros ficam fixos, enquanto o estado do filtro
+é atualizado com cada nova observação. Para cada origem são simuladas 1.000 trajetórias,
+com semente 2026, nos horizontes $h=1,7,14$.
+
+\section{Resultados fora da amostra}
+
+\subsection{GAS-t-$\sigma$}
+
+\begin{table}[H]
+\centering
+\caption{Desempenho do GAS-t-$\sigma$ fora da amostra.}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Teste & $h$ & MAE & RMSE & WAPE & MASE & CRPS & Cob. 90\% & Viés \\
+\midrule
+Teste 1 & 1 & 1038 & 1435 & 1,36\% & 0,444 & 757 & 87,1\% & +2 \\
+Teste 1 & 7 & 2286 & 2971 & 2,99\% & 0,978 & 1643 & 85,5\% & -322 \\
+Teste 1 & 14 & 2368 & 3077 & 3,10\% & 1,013 & 1704 & 88,0\% & -499 \\
+Teste 2 & 1 & 1085 & 1468 & 1,35\% & 0,433 & 777 & 88,0\% & 0 \\
+Teste 2 & 7 & 1976 & 2524 & 2,46\% & 0,789 & 1411 & 90,8\% & -159 \\
+Teste 2 & 14 & 2015 & 2562 & 2,51\% & 0,805 & 1446 & 92,4\% & -239 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{\figroot/previsao/GAS-t-sigma/previsoes_oos.png}
+\caption{Previsões fora da amostra do GAS-t-$\sigma$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{\figroot/previsao/GAS-t-sigma/pit_oos.png}
+\caption{PIT fora da amostra do GAS-t-$\sigma$.}
+\end{figure}
+
+O Teste 2 apresenta desempenho melhor nos horizontes 7 e 14. O Teste 1 inclui a mudança
+de definição de 29/04/2023, desconhecida pelo modelo estimado somente até 2022, além do
+forte crescimento de 2023--2024.
+
+\section{Comparação com benchmarks}
+
+Os benchmarks são: ingênuo em log, passeio sazonal semanal, AR(1), ARX(1) com calendário
+e log-SARIMA$(1,1,1)\times(1,1,1)_7$. Todos são avaliados nas mesmas datas e horizontes.
+
+\subsection{CRPS}
+
+\begin{table}[H]
+\centering
+\caption{CRPS médio (MWmed; menor é melhor).}
+\resizebox{\linewidth}{!}{\input{\figroot/comparacao/tabela_CRPS.tex}}
+\end{table}
+
+O GAS-t-$\sigma$ apresenta o melhor ranking médio de CRPS e o menor CRPS em cinco das
+seis combinações teste-horizonte. Em Teste 1, $h=1$, o GAS-t é marginalmente melhor
+(753 contra 757), diferença que não é estatisticamente significativa entre as variantes GAS.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth]{\figroot/comparacao/crps_por_modelo.png}
+\caption{CRPS por modelo, teste e horizonte.}
+\end{figure}
+
+\subsection{MAE, RMSE e calibração}
+
+\begin{table}[H]
+\centering
+\caption{MAE médio (MWmed).}
+\resizebox{\linewidth}{!}{\input{\figroot/comparacao/tabela_MAE.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{RMSE médio (MWmed).}
+\resizebox{\linewidth}{!}{\input{\figroot/comparacao/tabela_RMSE.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Cobertura dos intervalos centrais de 90\%.}
+\resizebox{\linewidth}{!}{\input{\figroot/comparacao/tabela_coverage90.tex}}
+\end{table}
+
+Os intervalos GAS são substancialmente mais estreitos que os do SARIMA, embora a cobertura
+fique ligeiramente abaixo do nominal em alguns horizontes. O SARIMA é mais conservador;
+o GAS obtém CRPS menor combinando maior precisão com calibração próxima da nominal.
+
+\subsection{Diebold--Mariano}
+
+Para comparar a acurácia preditiva usamos o teste de Diebold--Mariano com correção
+Harvey--Leybourne--Newbold, aplicado tanto ao CRPS quanto ao erro absoluto. A variância
+de longo prazo é estimada por Newey--West com defasagem $\max(h-1,7)$.
+
+O GAS-t-$\sigma$ apresenta perdas significativamente menores que SARIMA, passeio sazonal,
+ARX(1), AR(1) e ingênuo nos dois testes e três horizontes, com $p<0,001$. Entre as
+variantes GAS, as diferenças não são significativas a 5\%.
+
+\subsection{Mudança de definição e falhas}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{\figroot/comparacao/vies_mensal.png}
+\caption{Viés mensal das previsões nos principais horizontes.}
+\end{figure}
+
+Os principais achados são:
+\begin{enumerate}
+\item Modelos com média que reverte, como AR(1) e ARX(1), falham quando o nível cresce e
+tendem a puxar previsões de médio horizonte para o nível histórico.
+\item Modelos com nível adaptativo, como GAS, SARIMA e passeios, absorvem mudanças de
+patamar com maior rapidez.
+\item O início de 2025 é um período difícil para todos os modelos, coincidindo com valores
+recordes de carga.
+\item O GAS mantém pequeno viés negativo em $h=7$ e $h=14$, compatível com um nível
+integrado sem drift explícito.
+\item A dependência residual no lag 7 sugere que a sazonalidade semanal fixa ainda pode ser
+aperfeiçoada.
+\end{enumerate}
+
+\section{Conclusões}
+
+A estrutura de dois componentes, com nível integrado e componente transitório AR(1),
+movida pelo score de uma distribuição t de Student com escala dinâmica, descreve bem a
+carga diária do SIN. O GAS-t-$\sigma$ é o modelo preferido pelo BIC e apresenta o melhor
+ranking médio fora da amostra, com CRPS de aproximadamente 25\% a 33\% abaixo do SARIMA.
+
+O principal ganho vem da dinâmica do nível. A distribuição t e a escala dinâmica melhoram
+fortemente o ajuste em treino, mas a diferença fora da amostra entre variantes GAS é pequena
+e não significativa. As densidades preditivas são quase calibradas, embora ainda exista
+dependência semanal residual e cobertura ligeiramente baixa em alguns horizontes.
+
+Extensões naturais incluem sazonalidade semanal dinâmica movida pelo score, efeitos de
+feriado dependentes do dia da semana, temperatura como regressor, drift dinâmico e
+reconciliação de previsões regionais com o SIN.
+
+\appendix
+\section{Reprodução}
+
+A sequência principal de reprodução é:
+\begin{verbatim}
+cd analises
+python smc_ar1.py
+python eda.py
+python estimar_gas.py
+python previsao_gas.py
+python comparar_modelos.py
+\end{verbatim}
+
+Todos os sorteios usam semente 2026. Com \texttt{numba}, a estimação completa leva cerca de
+3 a 4 minutos e as previsões aproximadamente 3 minutos no ambiente de desenvolvimento.
+
+Os principais arquivos são:
+\begin{itemize}
+\item \texttt{baixar\_carga\_ons.py} e \texttt{auditoria\_carga.py}: download e auditoria;
+\item \texttt{analises/smc\_ar1.py}: validação do SMC;
+\item \texttt{analises/eda.py}: análise exploratória;
+\item \texttt{analises/gas.py} e \texttt{analises/gas\_nucleo.py}: modelo e filtro;
+\item \texttt{analises/estimar\_gas.py}: estimação e diagnósticos;
+\item \texttt{analises/previsao\_gas.py}: previsão fora da amostra;
+\item \texttt{analises/comparar\_modelos.py}: benchmarks e testes comparativos;
+\item \texttt{contribuicoes/carlos/}: diagnósticos e benchmarks auxiliares.
+\end{itemize}
+
+\section*{Referências}
+
+\begin{enumerate}
+\item Creal, D., Koopman, S. J. e Lucas, A. (2013). Generalized autoregressive score models
+with applications. \emph{Journal of Applied Econometrics}, 28(5), 777--795.
+\item Harvey, A. C. (2013). \emph{Dynamic Models for Volatility and Heavy Tails: With
+Applications to Financial and Economic Time Series}. Cambridge University Press.
+\item Diebold, F. X. e Mariano, R. S. (1995). Comparing predictive accuracy.
+\emph{Journal of Business \& Economic Statistics}, 13(3), 253--263.
+\item Harvey, D., Leybourne, S. e Newbold, P. (1997). Testing the equality of prediction
+mean squared errors. \emph{International Journal of Forecasting}, 13(2), 281--291.
+\item Dunn, P. K. e Smyth, G. K. (1996). Randomized quantile residuals.
+\emph{Journal of Computational and Graphical Statistics}, 5(3), 236--244.
+\item Operador Nacional do Sistema Elétrico (2026). \emph{Carga de Energia Diária}.
+Portal de Dados Abertos do ONS, licença CC-BY.
+\end{enumerate}
+
+\end{document}
