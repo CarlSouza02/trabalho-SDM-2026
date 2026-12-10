@@ -71,6 +71,15 @@ GAS ou DCS, são apropriados nesse cenário porque parâmetros variantes no temp
 atualizados pelo score da densidade preditiva. Com distribuições de cauda pesada, o score
 limita a influência de observações extremas sobre os estados dinâmicos.
 
+Na literatura de previsão de carga, Soares e Medeiros (2008) combinam tendência, termos de
+Fourier, dias especiais e dinâmica para dados brasileiros, enquanto Taylor (2010) destaca a
+necessidade de representar múltiplas sazonalidades em demanda elétrica. Hong e Fan (2016)
+ressaltam que previsões probabilísticas devem ser avaliadas pela distribuição completa, e não
+apenas por erro pontual. Neste trabalho, a contribuição específica é combinar esses elementos
+de calendário e sazonalidade com a atualização score-driven de Creal, Koopman e Lucas (2013)
+e com a robustez de caudas pesadas discutida por Harvey e Luati (2014), avaliando a densidade
+preditiva por CRPS, PIT e cobertura.
+
 \section{Dados e auditoria}
 
 \subsection{Fonte, unidade e divisão da amostra}
@@ -240,6 +249,29 @@ Foram estimadas quatro variantes: GAS-N, GAS-N-$\sigma$, GAS-t e GAS-t-$\sigma$.
 A inicialização usa $\mu_1$ estimado, $\psi_1=0$ e $f_1=\bar f$. Restrições de positividade
 e estacionariedade são impostas por reparametrização.
 
+\subsection{Pseudocódigo da previsão $k$-passos à frente}
+
+Para uma origem $t$, com parâmetros fixos e estados filtrados usando apenas a informação
+disponível até $t$, a previsão Monte Carlo segue:
+
+\begin{enumerate}
+\item Fixar $M=1000$ trajetórias, horizonte máximo $H=14$ e semente 2026.
+\item Para cada trajetória $m=1,\ldots,M$, copiar os estados filtrados
+$(\mu_t,\psi_t,f_t)$ da origem.
+\item Para $k=1,\ldots,H$, construir os regressores determinísticos
+$x_{t+k}$ (dia da semana, feriados e Fourier anual).
+\item Calcular a localização e a escala condicionais da trajetória e simular
+$\varepsilon_{t+k}^{(m)}$ da distribuição normal ou t correspondente.
+\item Gerar $l_{t+k}^{(m)}$ e $y_{t+k}^{(m)}=\exp(l_{t+k}^{(m)})$.
+\item Calcular os scores usando a própria observação simulada
+$y_{t+k}^{(m)}$ e atualizar $\mu$, $\psi$ e $f$ dentro da trajetória.
+\item Em cada horizonte $k$, obter média, mediana, quantis e intervalos a partir
+das $M$ simulações.
+\end{enumerate}
+
+Esse procedimento integra a incerteza dos estados futuros sem usar observações realizadas
+do período de teste antes de elas estarem disponíveis na origem.
+
 \section{Estimação}
 
 A estimação é por máxima verossimilhança. O gradiente é calculado por diferenciação
@@ -407,6 +439,31 @@ O Teste 2 apresenta desempenho melhor nos horizontes 7 e 14. O Teste 1 inclui a 
 de definição de 29/04/2023, desconhecida pelo modelo estimado somente até 2022, além do
 forte crescimento de 2023--2024.
 
+\subsection{Observado versus previsto}
+
+A Tabela abaixo apresenta exemplos mensais da comparação entre valores observados,
+média preditiva e mediana preditiva. A tabela diária completa está em
+\texttt{resultados/previsao/GAS-t-sigma/previsoes.csv} e a agregação mensal em
+\texttt{observado\_x\_previsto\_mensal.csv}.
+
+\begin{table}[H]
+\centering
+\caption{Exemplos observado $\times$ previsto do GAS-t-$\sigma$ (MWmed).}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Teste & Mês & $h$ & Observado & Média & Mediana & MAPE \\
+\midrule
+Teste 1 & 2023-01 & 1  & 70.773,50 & 70.520,68 & 70.516,16 & 1,22\% \\
+Teste 1 & 2024-12 & 1  & 79.558,04 & 80.203,64 & 80.184,08 & 1,79\% \\
+Teste 1 & 2023-01 & 14 & 72.773,64 & 69.513,68 & 69.451,88 & 4,48\% \\
+Teste 2 & 2025-01 & 1  & 83.100,93 & 83.364,14 & 83.341,98 & 1,65\% \\
+Teste 2 & 2026-11 & 1  & 83.964,10 & 82.571,40 & 82.538,53 & 1,75\% \\
+Teste 2 & 2025-01 & 14 & 86.158,34 & 84.252,13 & 84.204,83 & 3,57\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Comparação com benchmarks}
 
 Os benchmarks são: ingênuo em log, passeio sazonal semanal, AR(1), ARX(1) com calendário
@@ -543,6 +600,15 @@ Applications to Financial and Economic Time Series}. Cambridge University Press.
 mean squared errors. \emph{International Journal of Forecasting}, 13(2), 281--291.
 \item Dunn, P. K. e Smyth, G. K. (1996). Randomized quantile residuals.
 \emph{Journal of Computational and Graphical Statistics}, 5(3), 236--244.
+\item Soares, L. J. e Medeiros, M. C. (2008). Modeling and forecasting short-term
+electricity load: a comparison of methods with an application to Brazilian data.
+\emph{International Journal of Forecasting}, 24, 630--644.
+\item Taylor, J. W. (2010). Triple seasonal methods for short-term electricity demand
+forecasting. \emph{European Journal of Operational Research}, 204, 139--152.
+\item Hong, T. e Fan, S. (2016). Probabilistic electric load forecasting: a tutorial
+review. \emph{International Journal of Forecasting}, 32, 914--938.
+\item Harvey, A. C. e Luati, A. (2014). Filtering with heavy tails.
+\emph{Journal of the American Statistical Association}, 109, 1112--1122.
 \item Operador Nacional do Sistema Elétrico (2026). \emph{Carga de Energia Diária}.
 Portal de Dados Abertos do ONS, licença CC-BY.
 \end{enumerate}
