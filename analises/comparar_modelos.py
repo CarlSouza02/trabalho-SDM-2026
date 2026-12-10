@@ -129,7 +129,7 @@ def main():
         piv = tab.pivot(index="model", columns=["test", "horizon"], values=m)
         piv.to_csv(OUT / f"tabela_{m}.csv", float_format="%.4f")
         try:
-            piv.to_latex(OUT / f"tabela_{m}.tex", float_format="%.3f" if m in ("MASE", "coverage90") else "%.0f")
+            piv.to_latex(OUT / f"tabela_{m}.tex", float_format="%.3f" if m in ("MASE", "coverage90") else "%.0f", escape=True)
         except Exception:
             pass
     rank = tab.assign(rank=tab.groupby(["test", "horizon"]).CRPS.rank()).pivot(index="model", columns=["test", "horizon"], values="rank")
