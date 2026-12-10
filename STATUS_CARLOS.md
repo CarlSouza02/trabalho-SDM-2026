@@ -29,10 +29,11 @@ Parcialmente concluída.
 - [x] Relatório técnico completo com dados, modelo, estimação, diagnósticos, OOS, benchmarks e conclusões.
 - [x] Referências bibliográficas e requirements versionados.
 - [x] Semente de simulação e pipeline principal documentados.
-- [ ] Versionar a fonte LaTeX/PDF final do relatório no repositório.
+- [x] Versionar a fonte LaTeX do relatório em `docs/relatorio_pdf/relatorio_completo.tex`.
+- [ ] Compilar e validar visualmente o PDF reconstruído.
 - [ ] Versionar a apresentação Beamer final.
-- [ ] Corrigir a referência do apêndice a `docs/relatorio_pdf/gerar_tabelas.py`, pois esse caminho não está atualmente versionado.
-- [ ] Registrar explicitamente o tempo computacional da etapa de previsão/SMC (o relatório registra ~3,5 min para estimação GAS com numba).
+- [x] Versionar `docs/relatorio_pdf/gerar_tabelas.py`.
+- [x] Registrar tempo computacional: estimação ~3–4 min com numba; previsão/SMC ~3 min no ambiente de desenvolvimento.
 - [ ] Fazer a revisão final de coerência entre README, relatório, tabelas e resultados.
 - [ ] Integrar a branch final em `main` após a revisão.
 
