@@ -29,7 +29,7 @@ for nome in ARQUIVOS:
     destino = OUT / f"{src.stem}.tex"
     destino.write_text(
         df.to_latex(
-            escape=False,
+            escape=True,
             float_format=lambda x: f"{x:.3f}",
             na_rep="",
         ),
