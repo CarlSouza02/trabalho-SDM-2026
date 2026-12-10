@@ -161,7 +161,7 @@ We plan to examine multiple forecast horizons, produce predictive means and medi
 | Diagnostics and outliers | Done: infrastructure (Carlos) applied to GAS; outlier dummies for \|r\| > 3 | [#4](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/4) |
 | Two out-of-sample tests | Done: same protocol for GAS and all benchmarks (h = 1, 7, 14; 1000 SMC paths) | [#5](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/5) |
 | Benchmarks and comparison | Done: GAS-t-sigma best in CRPS in 5/6 test-horizon cells, 25–33% below SARIMA; Diebold–Mariano p < 0.001 | [#6](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/6) |
-| Report, slides, reproducibility | [Results report](docs/relatorio_analises.md) ready; LaTeX paper and Beamer pending | [#7](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/7) |
+| Report, slides, reproducibility | Technical results report ready; final LaTeX source, Beamer slides and final consistency/reproducibility pass pending | [#7](https://github.com/CarlSouza02/trabalho-SDM-2026/issues/7) |
 
 ➡️ **[View all open Issues](https://github.com/CarlSouza02/trabalho-SDM-2026/issues)**
 
@@ -233,7 +233,7 @@ The project includes an applied literature review covering the foundational GAS/
 - **[Applied literature review (Markdown)](literatura/revisao_bibliografica_SDM_ONS.md):** paper comparison, methodological options, equations and implementation roadmap.
 - **[Bibliography (BibTeX)](literatura/referencias_SDM_ONS.bib):** citation entries for LaTeX reports and Beamer slides.
 
-The review distinguishes established research results from proposed experiments. GAS performance results have not yet been obtained for this project.
+The review distinguishes established research results from project-specific evidence. Final GAS results are now available in `docs/relatorio_analises.md` and `resultados/comparacao/`: the GAS-t-sigma specification selected by BIC has the best average CRPS rank and the lowest CRPS in 5 of the 6 test-horizon cells.
 
 ## References
 
@@ -243,4 +243,4 @@ The review distinguishes established research results from proposed experiments.
 
 ---
 
-*Academic project in progress. Empirical findings and performance figures will only be reported after estimation and validation.*
+*Scientific analyses and benchmark comparisons are complete on the integrated branch. Final LaTeX/Beamer packaging and repository cleanup remain in progress.*
