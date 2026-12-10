@@ -30,7 +30,8 @@ Parcialmente concluída.
 - [x] Referências bibliográficas e requirements versionados.
 - [x] Semente de simulação e pipeline principal documentados.
 - [x] Versionar a fonte LaTeX do relatório em `docs/relatorio_pdf/relatorio_completo.tex`.
-- [ ] Compilar e validar visualmente o PDF reconstruído.
+- [x] Compilar o PDF reconstruído sem warnings/erros LaTeX e confirmar abertura local.
+- [ ] Fazer revisão visual final página a página do PDF.
 - [ ] Versionar a apresentação Beamer final.
 - [x] Versionar `docs/relatorio_pdf/gerar_tabelas.py`.
 - [x] Registrar tempo computacional: estimação ~3–4 min com numba; previsão/SMC ~3 min no ambiente de desenvolvimento.
@@ -38,4 +39,4 @@ Parcialmente concluída.
 - [ ] Integrar a branch final em `main` após a revisão.
 
 ## Estado científico
-As análises necessárias para o trabalho estão prontas. As pendências restantes são principalmente empacotamento, apresentação e reprodutibilidade final.
+As análises necessárias para o trabalho estão prontas. As pendências restantes são apresentação, revisão visual/coerência final e merge em `main`.
