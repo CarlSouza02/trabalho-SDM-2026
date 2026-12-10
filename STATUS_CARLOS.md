@@ -35,6 +35,7 @@ Parcialmente concluída.
 - [ ] Versionar a apresentação Beamer final.
 - [x] Versionar `docs/relatorio_pdf/gerar_tabelas.py`.
 - [x] Registrar tempo computacional: estimação ~3–4 min com numba; previsão/SMC ~3 min no ambiente de desenvolvimento.
+- [x] Checklist explícito do roteiro do professor: literatura aplicada, pseudocódigo k-passos e tabela observado x previsto incorporados ao relatório.
 - [ ] Fazer a revisão final de coerência entre README, relatório, tabelas e resultados.
 - [ ] Integrar a branch final em `main` após a revisão.
 
